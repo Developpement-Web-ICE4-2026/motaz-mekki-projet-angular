@@ -7,10 +7,18 @@ import { PetDraft, PetService } from './pet.service';
 export class PetStore {
   private readonly petList = signal<Pet[]>([]);
   readonly pets = this.petList.asReadonly();
+  readonly loading = signal(false);
+  readonly errorMessage = signal<string | null>(null);
   private readonly service = inject(PetService);
 
   load(): void {
-    this.service.list().subscribe((pets) => this.petList.set(pets));
+    this.loading.set(true);
+    this.errorMessage.set(null);
+    this.service.list().subscribe({
+      next: (pets) => this.petList.set(pets),
+      error: () => this.errorMessage.set('Unable to load pets. Please try again.'),
+      complete: () => this.loading.set(false),
+    });
   }
 
   find(id: number): Pet | undefined {
@@ -18,10 +26,16 @@ export class PetStore {
   }
 
   loadOne(id: number): void {
-    this.service.get(id).subscribe((pet) => {
-      this.petList.update((pets) => pets.some((item) => item.id === pet.id)
-        ? pets.map((item) => item.id === pet.id ? pet : item)
-        : [...pets, pet]);
+    this.loading.set(true);
+    this.errorMessage.set(null);
+    this.service.get(id).subscribe({
+      next: (pet) => {
+        this.petList.update((pets) => pets.some((item) => item.id === pet.id)
+          ? pets.map((item) => item.id === pet.id ? pet : item)
+          : [...pets, pet]);
+      },
+      error: () => this.errorMessage.set('Unable to load the pet. Please try again.'),
+      complete: () => this.loading.set(false),
     });
   }
 

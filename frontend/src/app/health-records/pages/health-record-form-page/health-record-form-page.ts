@@ -43,6 +43,11 @@ export class HealthRecordFormPage {
   });
 
   constructor() {
+    const petId = this.petId();
+    const recordId = parseId(this.rawRecordId());
+    if (petId !== null && recordId !== null && !this.record()) {
+      this.store.loadOne(petId, recordId);
+    }
     effect(() => {
       const record = this.record();
       if (record) {
@@ -78,13 +83,12 @@ export class HealthRecordFormPage {
       notes: values.notes.trim() || null,
     };
     const recordId = parseId(this.rawRecordId());
-
-    if (recordId === null) {
-      this.store.create(petId, draft);
-    } else {
-      this.store.update(petId, recordId, draft);
-    }
-
-    void this.router.navigate(['/pets', petId, 'records']);
+    const request = recordId === null
+      ? this.store.create(petId, draft)
+      : this.store.update(petId, recordId, draft);
+    request.subscribe({
+      next: () => void this.router.navigate(['/pets', petId, 'records']),
+      error: () => this.errorMessage.set('Unable to save the health record. Please try again.'),
+    });
   }
 }

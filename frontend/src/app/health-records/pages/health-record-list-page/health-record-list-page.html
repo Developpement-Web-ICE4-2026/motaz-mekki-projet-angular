@@ -6,6 +6,12 @@
     }
   </div>
 
+  @if (store.loading()) {
+    <p role="status">Loading health records...</p>
+  }
+  @if (store.errorMessage(); as message) {
+    <p class="error" role="alert">{{ message }}</p>
+  }
   @if (petId(); as id) {
     @if (records().length) {
       <ul>

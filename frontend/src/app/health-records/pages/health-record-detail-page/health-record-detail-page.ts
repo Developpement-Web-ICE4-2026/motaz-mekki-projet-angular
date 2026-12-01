@@ -28,6 +28,14 @@ export class HealthRecordDetailPage {
     return petId === null || recordId === null ? undefined : this.store.find(petId, recordId);
   });
 
+  constructor() {
+    const petId = this.petId();
+    const recordId = this.recordId();
+    if (petId !== null && recordId !== null && !this.record()) {
+      this.store.loadOne(petId, recordId);
+    }
+  }
+
   deleteRecord(): void {
     const petId = this.petId();
     const record = this.record();
@@ -35,7 +43,9 @@ export class HealthRecordDetailPage {
       throw new Error('The requested health record is not available');
     }
 
-    this.store.delete(petId, record.id);
-    void this.router.navigate(['/pets', petId, 'records']);
+    this.store.delete(petId, record.id).subscribe({
+      next: () => void this.router.navigate(['/pets', petId, 'records']),
+      error: () => this.store.errorMessage.set('Unable to delete the health record. Please try again.'),
+    });
   }
 }

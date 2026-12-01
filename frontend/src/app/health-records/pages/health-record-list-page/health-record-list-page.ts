@@ -35,7 +35,9 @@ export class HealthRecordListPage {
   }
 
   deleteRecord(recordId: number): void {
-    this.store.delete(this.requirePetId(), recordId);
+    this.store.delete(this.requirePetId(), recordId).subscribe({
+      error: () => this.store.errorMessage.set('Unable to delete the health record. Please try again.'),
+    });
   }
 
   private requirePetId(): number {
