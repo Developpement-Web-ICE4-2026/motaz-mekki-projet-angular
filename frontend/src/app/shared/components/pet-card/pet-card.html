@@ -1,0 +1,12 @@
+<article class="card">
+  <div>
+    <h2>{{ pet.name }}</h2>
+    <p>
+      {{ pet.species }}
+      @if (pet.breed) {
+        <span> · {{ pet.breed }}</span>
+      }
+    </p>
+  </div>
+  <button type="button" (click)="viewRequested.emit(pet.id)">View details</button>
+</article>

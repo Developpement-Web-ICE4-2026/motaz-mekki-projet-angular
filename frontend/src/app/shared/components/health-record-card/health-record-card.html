@@ -1,0 +1,10 @@
+<article class="card">
+  <div>
+    <h3>{{ record.type }}</h3>
+    <time [attr.datetime]="record.record_date">{{ record.record_date }}</time>
+    @if (record.notes) {
+      <p>{{ record.notes }}</p>
+    }
+  </div>
+  <button type="button" (click)="editRequested.emit(record.id)">Edit record</button>
+</article>
