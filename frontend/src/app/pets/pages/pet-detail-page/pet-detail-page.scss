@@ -138,12 +138,140 @@ h1 {
   color: var(--muted);
 }
 
+.reminders {
+  margin-top: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  background: #fff;
+}
+
+.reminders-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.reminders-heading h2,
+.reminders-heading .eyebrow {
+  margin: 0 0 0.35rem;
+}
+
+.reminder-empty {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+.reminder-list,
+.reminder-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.reminder-list {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.reminder-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--line);
+}
+
+.reminder-copy {
+  display: grid;
+  flex: 1;
+}
+
+.reminder-copy span,
+.reminder-date,
+.reminder-empty {
+  color: var(--muted);
+}
+
+.reminder-date {
+  text-align: right;
+}
+
+.reminder-status.overdue {
+  color: #a63d35;
+}
+
+.reminder-form {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  align-items: center;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+.reminder-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.reminder-field label,
+.add-reminder {
+  font-weight: 750;
+}
+
+.reminder-field input,
+.reminder-field select {
+  min-width: 0;
+  padding: 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 0.55rem;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+}
+
+.field-error,
+.error-message {
+  margin: 0;
+  color: #a63d35;
+  font-size: 0.85rem;
+}
+
+.add-reminder {
+  padding: 0.7rem 0.85rem;
+  border: 0;
+  border-radius: 0.55rem;
+  color: #fff;
+  background: var(--green);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.remove-reminder {
+  border: 0;
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
 @media (max-width: 700px) {
   .detail-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 
   .records-card {
+    grid-column: 1 / -1;
+  }
+
+  .reminder-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reminder-notes,
+  .add-reminder {
     grid-column: 1 / -1;
   }
 }
@@ -174,6 +302,27 @@ h1 {
   }
 
   .records-card {
+    grid-column: auto;
+  }
+
+  .reminder-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .reminder-date {
+    text-align: left;
+  }
+
+  .remove-reminder {
+    margin-left: auto;
+  }
+
+  .reminder-form {
+    grid-template-columns: 1fr;
+  }
+
+  .reminder-notes {
     grid-column: auto;
   }
 }

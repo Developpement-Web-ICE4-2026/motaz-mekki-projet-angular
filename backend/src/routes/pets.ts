@@ -4,10 +4,12 @@ import { requireAuth, requireAuthUser } from '../auth.js';
 import { asyncHandler, notFound } from '../errors.js';
 import { requireId, validatePet } from '../validation.js';
 import { healthRecordsRouter } from './health-records.js';
+import { careRemindersRouter } from './care-reminders.js';
 
 export const petsRouter = Router();
 petsRouter.use(requireAuth);
 petsRouter.use('/:petId/health-records', healthRecordsRouter);
+petsRouter.use('/:petId/care-reminders', careRemindersRouter);
 
 /**
  * @openapi

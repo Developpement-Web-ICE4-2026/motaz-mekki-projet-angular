@@ -67,6 +67,15 @@ const spec = swaggerJsdoc({
             notes: { type: 'string', nullable: true, example: 'Annual examination' },
           },
         },
+        CareReminderInput: {
+          type: 'object',
+          required: ['type', 'due_date'],
+          properties: {
+            type: { type: 'string', enum: ['checkup', 'vaccine'] },
+            due_date: { type: 'string', format: 'date', example: '2027-01-15' },
+            notes: { type: 'string', nullable: true, example: 'Annual booster' },
+          },
+        },
         Error: {
           type: 'object',
           required: ['error'],

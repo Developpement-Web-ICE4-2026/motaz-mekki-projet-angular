@@ -44,6 +44,19 @@ db.exec(`
 
   CREATE INDEX IF NOT EXISTS idx_health_records_record_date
     ON health_records(record_date);
+
+  CREATE TABLE IF NOT EXISTS care_reminders (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    pet_id INTEGER NOT NULL REFERENCES pets(id) ON DELETE CASCADE,
+    type TEXT NOT NULL CHECK (type IN ('checkup', 'vaccine')),
+    due_date TEXT NOT NULL CHECK (
+      due_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    notes TEXT
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_care_reminders_pet_due_date
+    ON care_reminders(pet_id, due_date);
 `);
 
 const petColumns = db.prepare('PRAGMA table_info(pets)').all() as Array<{ name: string }>;

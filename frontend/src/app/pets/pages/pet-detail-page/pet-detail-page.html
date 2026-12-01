@@ -33,6 +33,76 @@
           <a [routerLink]="['/pets', id, 'records']" aria-label="View health records">→</a>
         </article>
       </div>
+      <section class="reminders" aria-labelledby="reminders-heading">
+        <div class="reminders-heading">
+          <div>
+            <p class="eyebrow">Stay on top of care</p>
+            <h2 id="reminders-heading">Upcoming care reminders</h2>
+          </div>
+          <span class="reminder-count">{{ reminderStore.forPet(selectedPet.id).length }}</span>
+        </div>
+
+        @if (reminderError(); as message) {
+          <p class="error-message" role="alert">{{ message }}</p>
+        }
+
+        @if (reminderStore.loading() && reminderStore.forPet(selectedPet.id).length === 0) {
+          <p class="reminder-empty" role="status">Loading reminders...</p>
+        } @else if (reminderStore.forPet(selectedPet.id).length === 0) {
+          <p class="reminder-empty">No care reminders yet. Add a vaccine booster or checkup below.</p>
+        } @else {
+          <ul class="reminder-list">
+            @for (reminder of reminderStore.forPet(selectedPet.id); track reminder.id) {
+              <li class="reminder-item">
+                <div class="reminder-copy">
+                  <strong>{{ reminder.type === 'vaccine' ? 'Vaccine booster' : 'Checkup' }}</strong>
+                  @if (reminder.notes) {
+                    <span>{{ reminder.notes }}</span>
+                  }
+                </div>
+                <div class="reminder-date">
+                  <time [attr.datetime]="reminder.due_date">{{ reminder.due_date }}</time>
+                  <span
+                    class="reminder-status"
+                    [class.overdue]="isOverdue(reminder.due_date)"
+                    [class.due-today]="reminder.due_date === today"
+                  >
+                    {{ isOverdue(reminder.due_date) ? 'Overdue' : reminder.due_date === today ? 'Due today' : 'Upcoming' }}
+                  </span>
+                </div>
+                <button
+                  class="remove-reminder"
+                  type="button"
+                  [attr.aria-label]="'Delete ' + (reminder.type === 'vaccine' ? 'vaccine booster' : 'checkup') + ' reminder'"
+                  (click)="removeReminder(selectedPet.id, reminder.id)"
+                >Remove</button>
+              </li>
+            }
+          </ul>
+        }
+
+        <form class="reminder-form" [formGroup]="reminderForm" (ngSubmit)="addReminder()" novalidate>
+          <div class="reminder-field">
+            <label for="reminder-type">Care type</label>
+            <select id="reminder-type" formControlName="type">
+              <option value="vaccine">Vaccine booster</option>
+              <option value="checkup">Checkup</option>
+            </select>
+          </div>
+          <div class="reminder-field">
+            <label for="reminder-date">Due date</label>
+            <input id="reminder-date" type="date" formControlName="due_date" required />
+            @if (reminderForm.controls.due_date.touched && reminderForm.controls.due_date.invalid) {
+              <span class="field-error">Choose a due date.</span>
+            }
+          </div>
+          <div class="reminder-field reminder-notes">
+            <label for="reminder-notes">Notes <span>Optional</span></label>
+            <input id="reminder-notes" type="text" formControlName="notes" placeholder="e.g. Rabies booster" />
+          </div>
+          <button class="add-reminder" type="submit">Add reminder</button>
+        </form>
+      </section>
       <p class="sr-only">Selected pet ID: {{ id }}</p>
     } @else {
       <div class="state-card" role="status">Loading pet details...</div>

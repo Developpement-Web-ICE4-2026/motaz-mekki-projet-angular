@@ -10,7 +10,7 @@ export const requireId = (value: unknown, field = 'id'): number => {
 const isDate = (value: unknown): value is string => {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
   const date = new Date(`${value}T00:00:00Z`);
-  return date.toISOString().startsWith(value);
+  return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 };
 
 const bodyObject = (body: unknown): Record<string, unknown> => {
@@ -63,6 +63,24 @@ export const validateHealthRecord = (body: unknown) => {
   return {
     type: value.type as 'checkup' | 'vaccine' | 'weight' | 'note',
     record_date: value.record_date,
+    notes: value.notes === null ? null : (value.notes as string | undefined)?.trim() ?? null,
+  };
+};
+
+export const validateCareReminder = (body: unknown) => {
+  const value = bodyObject(body);
+  if (!['checkup', 'vaccine'].includes(value.type as string)) {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'type must be checkup or vaccine');
+  }
+  if (!isDate(value.due_date)) {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'due_date must be a valid YYYY-MM-DD date');
+  }
+  if (value.notes !== undefined && value.notes !== null && typeof value.notes !== 'string') {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'notes must be a string');
+  }
+  return {
+    type: value.type as 'checkup' | 'vaccine',
+    due_date: value.due_date,
     notes: value.notes === null ? null : (value.notes as string | undefined)?.trim() ?? null,
   };
 };
