@@ -4,7 +4,7 @@ import path from 'node:path';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import './db.js';
-import { errorHandler } from './errors.js';
+import { errorHandler, HttpError } from './errors.js';
 import { petsRouter } from './routes/pets.js';
 
 const app = express();
@@ -39,6 +39,9 @@ app.use('/swagger', swaggerUi.serve, swaggerUi.setup(spec));
  */
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
 app.use('/api/pets', petsRouter);
+app.use('/api', (_req, _res, next) => {
+  next(new HttpError(404, 'NOT_FOUND', 'API route not found'));
+});
 app.use(errorHandler);
 
 app.listen(port, () => console.log(`API on :${port} — docs at /swagger`));
