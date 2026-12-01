@@ -61,3 +61,23 @@ a {
   outline: 3px solid rgba(31, 107, 79, 0.25);
   outline-offset: 3px;
 }
+
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  body:has(.pet-health-summary) {
+    color: #000;
+    background: #fff;
+  }
+
+  body:has(.pet-health-summary) .site-header {
+    display: none;
+  }
+
+  body:has(.pet-health-summary) .page-shell {
+    width: 100%;
+    margin: 0;
+  }
+}

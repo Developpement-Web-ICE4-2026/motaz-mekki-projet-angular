@@ -1,0 +1,83 @@
+<section class="pet-health-summary" aria-labelledby="summary-heading">
+  <div class="summary-toolbar">
+    @if (petId(); as id) {
+      <a class="back-link" [routerLink]="['/pets', id]"><span aria-hidden="true">←</span> Back to pet</a>
+    } @else {
+      <a class="back-link" routerLink="/pets"><span aria-hidden="true">←</span> All pets</a>
+    }
+    <button
+      class="print-action"
+      type="button"
+      [disabled]="petStore.loading() || recordStore.loading() || !!petStore.errorMessage() || !!recordStore.errorMessage() || !petStore.selectedPet()"
+      (click)="printSummary()"
+    >
+      Print summary
+    </button>
+  </div>
+
+  @if (petStore.errorMessage(); as message) {
+    <p class="error state-card" role="alert">{{ message }}</p>
+  }
+  @if (recordStore.errorMessage(); as message) {
+    <p class="error state-card" role="alert">{{ message }}</p>
+  }
+
+  @if (petStore.selectedPet(); as pet) {
+    <header class="summary-header">
+      <p class="eyebrow">ForePets · Veterinary visit</p>
+      <h1 id="summary-heading">{{ pet.name }}'s health summary</h1>
+      <p class="generated-date">Prepared {{ today | date }}</p>
+    </header>
+
+    <section class="profile-section" aria-labelledby="profile-heading">
+      <h2 id="profile-heading">Pet profile</h2>
+      <dl class="profile-facts">
+        <div>
+          <dt>Name</dt>
+          <dd>{{ pet.name }}</dd>
+        </div>
+        <div>
+          <dt>Species</dt>
+          <dd>{{ pet.species }}</dd>
+        </div>
+        <div>
+          <dt>Breed</dt>
+          <dd>{{ pet.breed || 'Not recorded' }}</dd>
+        </div>
+        <div>
+          <dt>Birth date</dt>
+          <dd>{{ pet.birth_date || 'Not recorded' }}</dd>
+        </div>
+        <div>
+          <dt>Current weight</dt>
+          <dd>{{ pet.weight_kg | petWeight }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="records-section" aria-labelledby="records-heading">
+      <h2 id="records-heading">Health records</h2>
+      @if (recordStore.loading() && !records().length) {
+        <p class="state-card" role="status">Loading health records...</p>
+      } @else if (records().length) {
+        <ol class="record-list">
+          @for (record of records(); track record.id) {
+            <li class="record">
+              <div class="record-heading">
+                <h3>{{ record.type }}</h3>
+                <time [attr.datetime]="record.record_date">{{ record.record_date }}</time>
+              </div>
+              <p>{{ record.notes || 'No notes recorded.' }}</p>
+            </li>
+          }
+        </ol>
+      } @else {
+        <p class="empty-state">No health records have been recorded for this pet.</p>
+      }
+    </section>
+  } @else if (petStore.loading()) {
+    <p class="state-card" role="status">Loading pet summary...</p>
+  } @else if (!petStore.errorMessage()) {
+    <p class="state-card" role="status">Pet details are unavailable.</p>
+  }
+</section>

@@ -70,6 +70,12 @@ h1 {
   color: var(--muted);
 }
 
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 .edit-action {
   padding: 0.75rem 1rem;
   border: 1px solid var(--line);
@@ -151,6 +157,11 @@ h1 {
   .profile-avatar {
     width: 4.25rem;
     height: 4.25rem;
+  }
+
+  .profile-actions {
+    width: 100%;
+    flex-direction: column;
   }
 
   .edit-action {

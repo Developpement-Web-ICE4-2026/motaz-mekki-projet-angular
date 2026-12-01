@@ -14,6 +14,12 @@ export const routes: Routes = [
     loadComponent: () => import('./pets/pages/pet-form-page/pet-form-page').then((module) => module.PetFormPage),
   },
   {
+    path: 'pets/:id/summary',
+    canActivate: [authGuard],
+    loadComponent: () => import('./pets/pages/pet-health-summary-page/pet-health-summary-page')
+      .then((module) => module.PetHealthSummaryPage),
+  },
+  {
     path: 'pets/:id/edit',
     canActivate: [authGuard],
     loadComponent: () => import('./pets/pages/pet-form-page/pet-form-page').then((module) => module.PetFormPage),

@@ -1,0 +1,196 @@
+.summary-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--muted);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.back-link span {
+  color: var(--green);
+  font-size: 1.15rem;
+}
+
+.print-action {
+  min-height: 2.8rem;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  color: #fff;
+  background: var(--green);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.print-action:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.summary-header {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 2px solid var(--line);
+}
+
+.eyebrow {
+  margin: 0 0 0.5rem;
+  color: var(--green);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  letter-spacing: -0.05em;
+}
+
+.generated-date {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.35rem;
+}
+
+.profile-section,
+.records-section {
+  margin-bottom: 2rem;
+}
+
+.profile-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+.profile-facts div {
+  padding: 1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.profile-facts div:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+
+.profile-facts dt {
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 750;
+}
+
+.profile-facts dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.record-list {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.record {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+  break-inside: avoid;
+}
+
+.record:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.record-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.record-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  text-transform: capitalize;
+}
+
+.record-heading time {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.record p {
+  margin: 0.5rem 0 0;
+  white-space: pre-wrap;
+}
+
+.empty-state,
+.state-card {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.9rem;
+  color: var(--muted);
+  background: #fff;
+}
+
+.error {
+  color: var(--danger);
+  background: var(--danger-soft);
+}
+
+@media print {
+  .summary-toolbar,
+  .state-card[role='status'] {
+    display: none;
+  }
+
+  .pet-health-summary {
+    color: #000;
+  }
+
+  .summary-header,
+  .profile-section {
+    break-inside: avoid;
+  }
+
+  .profile-facts {
+    background: transparent;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-facts div:nth-child(odd) {
+    border-right: 0;
+  }
+
+  .record-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+}

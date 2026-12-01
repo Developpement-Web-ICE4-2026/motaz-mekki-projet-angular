@@ -6,7 +6,7 @@ ForePets already supports accounts, pet management, and health records. The foll
 |---|---:|---|
 | Search and filter pets | Very low | Quickly find a pet by name, species, or breed as the list grows. |
 | Filter health records | Low | Find a record by type or date in a pet's health journal. |
-| Printable pet health summary | Low | Bring a pet's details and health history to a veterinary visit. |
+| Printable pet health summary (Implemented) | Low | Bring a pet's details and health history to a veterinary visit. |
 | Upcoming care reminders | Medium | Help owners remember vaccine boosters and checkups. |
 | Weight history and trend | Medium | Make it easier to follow a pet's weight over time. |
 
@@ -20,9 +20,9 @@ Add a search field to the pet list with optional species or breed filters. The c
 
 The health journal filters the records already loaded for the current pet by record type and an inclusive date range.
 
-### 3. Printable pet health summary
+### 3. Printable pet health summary (Implemented)
 
-Provide a print-friendly view containing the pet's profile and health records, with a print action using the browser's built-in print dialog. This could be useful when visiting a veterinarian and does not require a new backend service.
+The pet profile links to a print-friendly summary containing the pet's details and complete health journal. Its print action uses the browser's built-in print dialog, so no backend service is required.
 
 ### 4. Upcoming care reminders
 

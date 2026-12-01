@@ -10,7 +10,10 @@
           <h1 id="pet-heading">{{ selectedPet.name }}</h1>
           <p class="species">{{ selectedPet.species }}@if (selectedPet.breed) { · {{ selectedPet.breed }} }</p>
         </div>
-        <a class="edit-action" [routerLink]="['/pets', id, 'edit']">Edit profile</a>
+        <div class="profile-actions">
+          <a class="edit-action" [routerLink]="['/pets', id, 'summary']">Print health summary</a>
+          <a class="edit-action" [routerLink]="['/pets', id, 'edit']">Edit profile</a>
+        </div>
       </div>
 
       <div class="detail-grid">

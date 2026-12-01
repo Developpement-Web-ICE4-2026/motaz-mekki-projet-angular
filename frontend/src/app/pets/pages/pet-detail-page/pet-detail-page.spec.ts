@@ -26,6 +26,37 @@ describe('Pet routes', () => {
     expect(harness.routeNativeElement?.textContent).toContain('Selected pet ID: 42');
   });
 
+  it('loads the pet profile and health records for the printable summary', async () => {
+    const harness = await RouterTestingHarness.create('/pets/42/summary');
+    const http = TestBed.inject(HttpTestingController);
+    const printButton = harness.routeNativeElement?.querySelector<HTMLButtonElement>('button')!;
+
+    expect(printButton.disabled).toBe(true);
+
+    http.expectOne('/api/pets/42').flush({
+      id: 42,
+      name: 'Milo',
+      species: 'Cat',
+      breed: 'Tabby',
+      birth_date: '2021-04-12',
+      weight_kg: 4.5,
+    });
+    http.expectOne('/api/pets/42/health-records').flush([{
+      id: 7,
+      pet_id: 42,
+      type: 'vaccine',
+      record_date: '2025-03-10',
+      notes: 'Booster administered',
+    }]);
+    await harness.fixture.whenStable();
+
+    expect(harness.routeNativeElement?.textContent).toContain("Milo's health summary");
+    expect(harness.routeNativeElement?.textContent).toContain('Tabby');
+    expect(harness.routeNativeElement?.textContent).toContain('Booster administered');
+    expect(harness.routeNativeElement?.querySelector('button')?.textContent).toContain('Print summary');
+    expect(printButton.disabled).toBe(false);
+  });
+
   it('shows validation feedback and does not submit an invalid pet form', async () => {
     const harness = await RouterTestingHarness.create('/pets/new');
     const name = harness.routeNativeElement?.querySelector<HTMLInputElement>('#pet-name')!;
