@@ -3,10 +3,11 @@ import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { PetStore } from '../../pet-store';
+import { PetWeightPipe } from '../../../shared/pipes/pet-weight.pipe';
 
 @Component({
   selector: 'app-pet-detail-page',
-  imports: [RouterLink, RouterOutlet],
+  imports: [RouterLink, RouterOutlet, PetWeightPipe],
   standalone: true,
   styleUrl: './pet-detail-page.scss',
   templateUrl: './pet-detail-page.html',

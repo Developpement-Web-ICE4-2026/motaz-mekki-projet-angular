@@ -7,6 +7,7 @@
         <span> · {{ pet.breed }}</span>
       }
     </p>
+    <p>{{ pet.weight_kg | petWeight }}</p>
   </div>
   <button type="button" (click)="viewRequested.emit(pet.id)">View details</button>
 </article>
