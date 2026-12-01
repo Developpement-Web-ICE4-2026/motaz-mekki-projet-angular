@@ -9,21 +9,31 @@ export const db = new Database(dbPath);
 db.pragma('journal_mode = WAL');
 db.pragma('foreign_keys = ON');
 
-// Entity 1: pets  |  Entity 2: health_records (checkups, vaccines, weight, notes)
 db.exec(`
   CREATE TABLE IF NOT EXISTS pets (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    name TEXT NOT NULL,
-    species TEXT NOT NULL,
+    name TEXT NOT NULL CHECK (length(trim(name)) > 0),
+    species TEXT NOT NULL CHECK (length(trim(species)) > 0),
     breed TEXT,
-    birth_date TEXT,
-    weight_kg REAL
+    birth_date TEXT CHECK (
+      birth_date IS NULL OR birth_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
+    weight_kg REAL CHECK (weight_kg IS NULL OR weight_kg > 0)
   );
+
   CREATE TABLE IF NOT EXISTS health_records (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     pet_id INTEGER NOT NULL REFERENCES pets(id) ON DELETE CASCADE,
-    type TEXT NOT NULL,
-    record_date TEXT NOT NULL,
+    type TEXT NOT NULL CHECK (type IN ('checkup', 'vaccine', 'weight', 'note')),
+    record_date TEXT NOT NULL CHECK (
+      record_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
+    ),
     notes TEXT
   );
+
+  CREATE INDEX IF NOT EXISTS idx_health_records_pet_id
+    ON health_records(pet_id);
+
+  CREATE INDEX IF NOT EXISTS idx_health_records_record_date
+    ON health_records(record_date);
 `);

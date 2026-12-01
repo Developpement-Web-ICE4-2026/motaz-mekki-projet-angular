@@ -20,6 +20,8 @@ _Add a screenshot here (docs/swagger.png)._
 
 ## Project specification
 - [Cahier des charges](docs/cahier-des-charges.md)
+- [Maquettes des écrans Pet et HealthRecord](docs/wireframes.md)
+- [Conception SQLite et API REST](docs/api-conception.md)
 
 ## Architecture
 _Short description: Angular frontend, Express API, SQLite volume._

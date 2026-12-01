@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1800" viewBox="0 0 1440 1800">
+  <rect width="1440" height="1800" fill="#f5f7fb"/>
+  <style>
+    .title{font-family:Arial,sans-serif;font-size:24px;font-weight:bold;fill:#172033}
+    .label{font-family:Arial,sans-serif;font-size:14px;font-weight:bold;fill:#26334d}
+    .text{font-family:Arial,sans-serif;font-size:13px;fill:#526078}
+    .small{font-family:Arial,sans-serif;font-size:11px;fill:#526078}
+    .screen{fill:#ffffff;stroke:#bac4d5;stroke-width:2}
+    .bar{fill:#25324a}
+    .control{fill:#f8fafc;stroke:#bac4d5;stroke-width:1.5}
+    .primary{fill:#2f67d8}
+    .danger{fill:#d84a4a}
+    .secondary{fill:#eef2f7;stroke:#bac4d5;stroke-width:1.5}
+  </style>
+
+  <text x="60" y="58" class="title">ForePets - wireframes des écrans principaux</text>
+  <text x="60" y="86" class="text">Desktop (1440 px) - navigation: Liste / Détail / Création / Modification</text>
+
+  <!-- Pet list -->
+  <g transform="translate(60 120)">
+    <text x="0" y="-16" class="label">1. Liste des animaux</text>
+    <rect width="620" height="430" rx="12" class="screen"/>
+    <rect width="620" height="64" rx="12" class="bar"/>
+    <rect y="52" width="620" height="12" class="bar"/>
+    <text x="24" y="40" fill="#fff" font-family="Arial" font-size="20" font-weight="bold">ForePets</text>
+    <text x="150" y="38" fill="#dce5f5" font-family="Arial" font-size="13">Mes animaux</text>
+    <rect x="500" y="18" width="96" height="34" rx="6" class="primary"/>
+    <text x="523" y="40" fill="#fff" font-family="Arial" font-size="13" font-weight="bold">+ Ajouter</text>
+    <rect x="24" y="88" width="572" height="46" rx="6" class="control"/>
+    <text x="42" y="116" class="text">Rechercher par nom ou espèce...</text>
+    <rect x="24" y="154" width="572" height="72" rx="8" class="control"/>
+    <circle cx="62" cy="190" r="24" fill="#dde8fb"/>
+    <text x="98" y="184" class="label">Milo</text>
+    <text x="98" y="205" class="text">Chat · Européen · 4 ans</text>
+    <rect x="478" y="174" width="90" height="34" rx="6" class="secondary"/>
+    <text x="502" y="196" class="small">Voir détail</text>
+    <rect x="24" y="238" width="572" height="72" rx="8" class="control"/>
+    <circle cx="62" cy="274" r="24" fill="#fae3d8"/>
+    <text x="98" y="268" class="label">Rex</text>
+    <text x="98" y="289" class="text">Chien · Labrador · 7 ans</text>
+    <rect x="478" y="258" width="90" height="34" rx="6" class="secondary"/>
+    <text x="502" y="280" class="small">Voir détail</text>
+    <rect x="24" y="322" width="572" height="72" rx="8" class="control"/>
+    <circle cx="62" cy="358" r="24" fill="#e2ead7"/>
+    <text x="98" y="352" class="label">Luna</text>
+    <text x="98" y="373" class="text">Lapin · Belier · 2 ans</text>
+    <rect x="478" y="342" width="90" height="34" rx="6" class="secondary"/>
+    <text x="502" y="364" class="small">Voir détail</text>
+  </g>
+
+  <!-- Pet detail -->
+  <g transform="translate(760 120)">
+    <text x="0" y="-16" class="label">2. Détail animal</text>
+    <rect width="620" height="430" rx="12" class="screen"/>
+    <rect width="620" height="64" rx="12" class="bar"/>
+    <rect y="52" width="620" height="12" class="bar"/>
+    <text x="24" y="40" fill="#dce5f5" font-family="Arial" font-size="13">← Mes animaux</text>
+    <rect x="410" y="17" width="82" height="34" rx="6" class="secondary"/>
+    <text x="431" y="39" fill="#26334d" font-family="Arial" font-size="13" font-weight="bold">Modifier</text>
+    <rect x="506" y="17" width="90" height="34" rx="6" class="danger"/>
+    <text x="528" y="39" fill="#fff" font-family="Arial" font-size="13" font-weight="bold">Supprimer</text>
+    <circle cx="88" cy="150" r="44" fill="#dde8fb"/>
+    <text x="150" y="138" class="label" font-size="21">Milo</text>
+    <text x="150" y="162" class="text">Chat · Européen · Né le 12/03/2022</text>
+    <text x="150" y="184" class="text">Poids : 4.8 kg</text>
+    <line x1="24" y1="218" x2="596" y2="218" stroke="#dfe5ef"/>
+    <text x="24" y="250" class="label">Dossiers de santé (3)</text>
+    <rect x="486" y="226" width="110" height="34" rx="6" class="primary"/>
+    <text x="504" y="248" fill="#fff" font-family="Arial" font-size="12" font-weight="bold">+ Dossier</text>
+    <rect x="24" y="270" width="572" height="44" rx="6" class="control"/>
+    <text x="38" y="297" class="text">Vaccin · 18/05/2026 · Rappel annuel</text>
+    <rect x="24" y="324" width="572" height="44" rx="6" class="control"/>
+    <text x="38" y="351" class="text">Poids · 05/05/2026 · 4.8 kg</text>
+    <rect x="24" y="378" width="572" height="44" rx="6" class="control"/>
+    <text x="38" y="405" class="text">Contrôle · 15/01/2026 · Bonne santé</text>
+  </g>
+
+  <!-- Pet form -->
+  <g transform="translate(60 650)">
+    <text x="0" y="-16" class="label">3. Création / modification d’un animal</text>
+    <rect width="620" height="430" rx="12" class="screen"/>
+    <rect width="620" height="64" rx="12" class="bar"/>
+    <rect y="52" width="620" height="12" class="bar"/>
+    <text x="24" y="40" fill="#dce5f5" font-family="Arial" font-size="13">← Retour au détail</text>
+    <text x="24" y="92" class="label" font-size="20">Ajouter un animal</text>
+    <text x="24" y="128" class="small">Nom *</text>
+    <rect x="24" y="136" width="268" height="44" rx="6" class="control"/>
+    <text x="24" y="198" class="small">Espèce *</text>
+    <rect x="24" y="206" width="268" height="44" rx="6" class="control"/>
+    <text x="328" y="128" class="small">Race</text>
+    <rect x="328" y="136" width="268" height="44" rx="6" class="control"/>
+    <text x="328" y="198" class="small">Date de naissance</text>
+    <rect x="328" y="206" width="268" height="44" rx="6" class="control"/>
+    <text x="24" y="274" class="small">Poids (kg)</text>
+    <rect x="24" y="282" width="268" height="44" rx="6" class="control"/>
+    <text x="24" y="346" class="small" fill="#d84a4a">Le nom et l’espèce sont obligatoires.</text>
+    <rect x="328" y="350" width="268" height="44" rx="6" class="primary"/>
+    <text x="421" y="377" fill="#fff" font-family="Arial" font-size="13" font-weight="bold">Enregistrer</text>
+  </g>
+
+  <!-- Health detail -->
+  <g transform="translate(760 650)">
+    <text x="0" y="-16" class="label">4. Détail d’un dossier de santé</text>
+    <rect width="620" height="430" rx="12" class="screen"/>
+    <rect width="620" height="64" rx="12" class="bar"/>
+    <rect y="52" width="620" height="12" class="bar"/>
+    <text x="24" y="40" fill="#dce5f5" font-family="Arial" font-size="13">← Retour à Milo</text>
+    <rect x="410" y="17" width="82" height="34" rx="6" class="secondary"/>
+    <text x="431" y="39" fill="#26334d" font-family="Arial" font-size="13" font-weight="bold">Modifier</text>
+    <rect x="506" y="17" width="90" height="34" rx="6" class="danger"/>
+    <text x="528" y="39" fill="#fff" font-family="Arial" font-size="13" font-weight="bold">Supprimer</text>
+    <text x="24" y="102" class="label" font-size="20">Vaccin</text>
+    <text x="24" y="130" class="text">Animal : Milo</text>
+    <text x="24" y="152" class="text">Date : 18/05/2026</text>
+    <line x1="24" y1="174" x2="596" y2="174" stroke="#dfe5ef"/>
+    <text x="24" y="208" class="small">Notes</text>
+    <rect x="24" y="218" width="572" height="104" rx="6" class="control"/>
+    <text x="42" y="248" class="text">Rappel annuel effectué.</text>
+    <text x="42" y="270" class="text">Aucun effet secondaire observé.</text>
+  </g>
+
+  <!-- Health form -->
+  <g transform="translate(60 1180)">
+    <text x="0" y="-16" class="label">5. Création / modification d’un dossier</text>
+    <rect width="620" height="430" rx="12" class="screen"/>
+    <rect width="620" height="64" rx="12" class="bar"/>
+    <rect y="52" width="620" height="12" class="bar"/>
+    <text x="24" y="40" fill="#dce5f5" font-family="Arial" font-size="13">← Retour à Milo</text>
+    <text x="24" y="92" class="label" font-size="20">Ajouter un dossier de santé</text>
+    <text x="24" y="128" class="small">Animal</text>
+    <rect x="24" y="136" width="268" height="44" rx="6" class="control"/>
+    <text x="42" y="163" class="text">Milo (pet_id: 1)</text>
+    <text x="328" y="128" class="small">Type *</text>
+    <rect x="328" y="136" width="268" height="44" rx="6" class="control"/>
+    <text x="346" y="163" class="text">Vaccin ▼</text>
+    <text x="24" y="198" class="small">Date *</text>
+    <rect x="24" y="206" width="268" height="44" rx="6" class="control"/>
+    <text x="42" y="233" class="text">18/05/2026</text>
+    <text x="24" y="274" class="small">Notes</text>
+    <rect x="24" y="282" width="572" height="82" rx="6" class="control"/>
+    <text x="42" y="312" class="text">Saisir une observation...</text>
+    <rect x="328" y="374" width="268" height="44" rx="6" class="primary"/>
+    <text x="421" y="401" fill="#fff" font-family="Arial" font-size="13" font-weight="bold">Enregistrer</text>
+  </g>
+
+  <!-- Mobile/delete -->
+  <g transform="translate(760 1180)">
+    <text x="0" y="-16" class="label">6. Mobile et confirmation de suppression</text>
+    <rect width="290" height="430" rx="24" class="screen"/>
+    <rect x="18" y="18" width="254" height="394" rx="12" fill="#fff" stroke="#dfe5ef"/>
+    <rect x="18" y="18" width="254" height="58" rx="12" class="bar"/>
+    <rect x="18" y="64" width="254" height="12" class="bar"/>
+    <text x="36" y="52" fill="#fff" font-family="Arial" font-size="16" font-weight="bold">ForePets</text>
+    <rect x="34" y="92" width="222" height="44" rx="6" class="control"/>
+    <text x="44" y="119" class="text">Rechercher...</text>
+    <rect x="34" y="152" width="222" height="76" rx="8" class="control"/>
+    <circle cx="70" cy="190" r="22" fill="#dde8fb"/>
+    <text x="104" y="184" class="label">Milo</text>
+    <text x="104" y="205" class="small">Chat · 4.8 kg</text>
+    <rect x="34" y="240" width="222" height="76" rx="8" class="control"/>
+    <circle cx="70" cy="278" r="22" fill="#fae3d8"/>
+    <text x="104" y="272" class="label">Rex</text>
+    <text x="104" y="293" class="small">Chien · 31 kg</text>
+    <rect x="34" y="356" width="222" height="44" rx="6" class="primary"/>
+    <text x="108" y="383" fill="#fff" font-family="Arial" font-size="12" font-weight="bold">+ Animal</text>
+
+    <rect x="330" width="290" height="430" rx="12" class="screen"/>
+    <rect x="350" y="58" width="250" height="186" rx="10" fill="#fff" stroke="#bac4d5" stroke-width="2"/>
+    <text x="372" y="92" class="label" font-size="17">Supprimer Milo ?</text>
+    <text x="372" y="122" class="text">Cette action supprimera aussi ses</text>
+    <text x="372" y="142" class="text">dossiers de santé.</text>
+    <rect x="372" y="170" width="100" height="44" rx="6" class="secondary"/>
+    <text x="399" y="197" class="small" font-weight="bold">Annuler</text>
+    <rect x="484" y="170" width="94" height="44" rx="6" class="danger"/>
+    <text x="502" y="197" fill="#fff" font-family="Arial" font-size="12" font-weight="bold">Supprimer</text>
+  </g>
+</svg>
