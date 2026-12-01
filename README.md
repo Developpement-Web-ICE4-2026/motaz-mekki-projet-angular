@@ -23,6 +23,12 @@ _Add a screenshot here (docs/swagger.png)._
 - [Maquettes des écrans Pet et HealthRecord](docs/wireframes.md)
 - [Conception SQLite et API REST](docs/api-conception.md)
 
+## Bonus: protected routes
+
+Angular routes that create or edit pets and health records use the functional `authGuard`.
+When demo access is missing, navigation is redirected to `/login` with the original URL as `returnUrl`.
+The `/login` page grants demo access for the session. This is not a production authentication system.
+
 ## Architecture
 _Short description: Angular frontend, Express API, SQLite volume._
 

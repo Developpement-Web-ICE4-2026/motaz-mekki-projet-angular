@@ -5,12 +5,14 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { TestBed } from '@angular/core/testing';
 import { routes } from '../../../app.routes';
 import { HealthRecordStore } from '../../health-record-store';
+import { AuthService } from '../../../auth/auth.service';
 
 describe('HealthRecordListPage', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
+    TestBed.inject(AuthService).login();
   });
 
   it('shows only records associated with the pet in the route', async () => {

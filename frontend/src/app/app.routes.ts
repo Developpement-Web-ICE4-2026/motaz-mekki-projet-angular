@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './auth/auth.guard';
 
 export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'pets' },
@@ -8,10 +9,12 @@ export const routes: Routes = [
   },
   {
     path: 'pets/new',
+    canActivate: [authGuard],
     loadComponent: () => import('./pets/pages/pet-form-page/pet-form-page').then((module) => module.PetFormPage),
   },
   {
     path: 'pets/:id/edit',
+    canActivate: [authGuard],
     loadComponent: () => import('./pets/pages/pet-form-page/pet-form-page').then((module) => module.PetFormPage),
   },
   {
@@ -25,6 +28,7 @@ export const routes: Routes = [
       },
       {
         path: 'records/new',
+        canActivate: [authGuard],
         loadComponent: () => import('./health-records/pages/health-record-form-page/health-record-form-page')
           .then((module) => module.HealthRecordFormPage),
       },
@@ -35,10 +39,15 @@ export const routes: Routes = [
       },
       {
         path: 'records/:recordId/edit',
+        canActivate: [authGuard],
         loadComponent: () => import('./health-records/pages/health-record-form-page/health-record-form-page')
           .then((module) => module.HealthRecordFormPage),
       },
     ],
+  },
+  {
+    path: 'login',
+    loadComponent: () => import('./auth/pages/login-page/login-page').then((module) => module.LoginPage),
   },
   { path: '**', redirectTo: 'pets' },
 ];
