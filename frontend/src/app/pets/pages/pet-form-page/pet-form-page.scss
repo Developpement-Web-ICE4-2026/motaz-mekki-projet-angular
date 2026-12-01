@@ -1,0 +1,50 @@
+h2 {
+  margin-top: 0;
+  color: #246b45;
+}
+
+form {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 36rem;
+}
+
+input {
+  width: 100%;
+  padding: 0.7rem;
+  border: 1px solid #aebdb3;
+  border-radius: 0.45rem;
+  font: inherit;
+}
+
+label {
+  margin-top: 0.6rem;
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+a {
+  color: #246b45;
+  font-weight: 600;
+}
+
+button {
+  padding: 0.7rem 1rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #246b45;
+  color: #fff;
+  cursor: pointer;
+}
+
+.error {
+  margin: 0;
+  color: #a52e2e;
+}

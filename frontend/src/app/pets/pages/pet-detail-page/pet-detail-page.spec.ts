@@ -1,6 +1,6 @@
 import { provideRouter } from '@angular/router';
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { TestBed } from '@angular/core/testing';
 import { routes } from '../../../app.routes';
@@ -22,5 +22,93 @@ describe('Pet routes', () => {
     const harness = await RouterTestingHarness.create('/pets/42');
 
     expect(harness.routeNativeElement?.textContent).toContain('Selected pet ID: 42');
+  });
+
+  it('shows validation feedback and does not submit an invalid pet form', async () => {
+    const harness = await RouterTestingHarness.create('/pets/new');
+    const name = harness.routeNativeElement?.querySelector<HTMLInputElement>('#pet-name')!;
+    name.value = '   ';
+    name.dispatchEvent(new Event('input'));
+    harness.routeNativeElement?.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+    await harness.fixture.whenStable();
+
+    expect(harness.routeNativeElement?.textContent).toContain('Enter a name.');
+    expect(harness.routeNativeElement?.textContent).toContain('Enter a species.');
+    TestBed.inject(HttpTestingController).expectNone('/api/pets');
+  });
+
+  it('creates a pet with valid form data', async () => {
+    const harness = await RouterTestingHarness.create('/pets/new');
+    const name = harness.routeNativeElement?.querySelector<HTMLInputElement>('#pet-name')!;
+    name.value = 'Milo';
+    name.dispatchEvent(new Event('input'));
+    const species = harness.routeNativeElement?.querySelector<HTMLInputElement>('#pet-species')!;
+    species.value = 'Cat';
+    species.dispatchEvent(new Event('input'));
+    harness.routeNativeElement?.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+
+    const http = TestBed.inject(HttpTestingController);
+    const request = http.expectOne('/api/pets');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.body).toEqual({
+      name: 'Milo',
+      species: 'Cat',
+      breed: null,
+      birth_date: null,
+      weight_kg: null,
+    });
+    request.flush({
+      id: 12,
+      name: 'Milo',
+      species: 'Cat',
+      breed: null,
+      birth_date: null,
+      weight_kg: null,
+    });
+    await harness.fixture.whenStable();
+
+    expect(harness.routeNativeElement?.textContent).toContain('Selected pet ID: 12');
+    http.expectOne('/api/pets/12').flush({
+      id: 12,
+      name: 'Milo',
+      species: 'Cat',
+      breed: null,
+      birth_date: null,
+      weight_kg: null,
+    });
+  });
+
+  it('loads and updates a pet through the edit form', async () => {
+    const harness = await RouterTestingHarness.create('/pets/12/edit');
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/pets/12').flush({
+      id: 12,
+      name: 'Milo',
+      species: 'Cat',
+      breed: null,
+      birth_date: null,
+      weight_kg: null,
+    });
+    await harness.fixture.whenStable();
+
+    const name = harness.routeNativeElement?.querySelector<HTMLInputElement>('#pet-name')!;
+    expect(name.value).toBe('Milo');
+    name.value = 'Milo II';
+    name.dispatchEvent(new Event('input'));
+    harness.routeNativeElement?.querySelector<HTMLButtonElement>('button[type="submit"]')?.click();
+
+    const request = http.expectOne('/api/pets/12');
+    expect(request.request.method).toBe('PUT');
+    request.flush({
+      id: 12,
+      name: 'Milo II',
+      species: 'Cat',
+      breed: null,
+      birth_date: null,
+      weight_kg: null,
+    });
+    await harness.fixture.whenStable();
+
+    expect(harness.routeNativeElement?.textContent).toContain('Milo II');
   });
 });

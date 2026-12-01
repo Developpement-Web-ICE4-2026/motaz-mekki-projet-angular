@@ -5,6 +5,7 @@
     @if (pet(id); as selectedPet) {
       <h3>{{ selectedPet.name }}</h3>
       <p>{{ selectedPet.species }}</p>
+      <a [routerLink]="['/pets', id, 'edit']">Edit pet</a>
     }
     <a [routerLink]="['/pets', id, 'records']">Health records</a>
   }

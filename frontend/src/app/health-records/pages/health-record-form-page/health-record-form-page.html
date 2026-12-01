@@ -6,7 +6,7 @@
     } @else {
       <h2 id="form-heading">{{ isEdit() ? 'Edit health record' : 'Add health record' }}</h2>
       <p>For pet ID: {{ id }}</p>
-      <form [formGroup]="form" (ngSubmit)="save()">
+      <form [formGroup]="form" (ngSubmit)="save()" novalidate>
         <label for="record-type">Type</label>
         <select id="record-type" formControlName="type">
           <option value="checkup">Checkup</option>

@@ -1,5 +1,6 @@
 <section aria-labelledby="pets-heading">
   <h2 id="pets-heading">Your pets</h2>
+  <p><a routerLink="/pets/new">Add a pet</a></p>
   @if (store.pets().length === 0) {
     <p>No pets to show yet.</p>
   } @else {
