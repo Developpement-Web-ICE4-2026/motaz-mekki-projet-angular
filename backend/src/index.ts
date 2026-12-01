@@ -5,12 +5,16 @@ import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import './db.js';
 import { errorHandler, HttpError } from './errors.js';
+import { logger, requestLogger } from './logger.js';
+import { migrateLegacyAccount } from './auth.js';
+import { authRouter } from './routes/auth.js';
 import { petsRouter } from './routes/pets.js';
 
 const app = express();
 const port = Number(process.env.PORT ?? 5000);
 
 app.use(cors({ origin: process.env.CORS_ORIGIN ?? 'http://localhost:4200' }));
+app.use(requestLogger);
 app.use(express.json());
 
 const spec = swaggerJsdoc({
@@ -19,6 +23,13 @@ const spec = swaggerJsdoc({
     info: { title: 'ForePets API', version: '1.0.0', description: 'Track your pets\' well-being' },
     servers: [{ url: '/api' }],
     components: {
+      securitySchemes: {
+        BearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+        },
+      },
       parameters: {
         Id: {
           name: 'id',
@@ -102,10 +113,12 @@ app.use('/swagger', swaggerUi.serve, swaggerUi.setup(spec));
  *         description: API is up
  */
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
+app.use('/api/auth', authRouter);
 app.use('/api/pets', petsRouter);
 app.use('/api', (_req, _res, next) => {
   next(new HttpError(404, 'NOT_FOUND', 'API route not found'));
 });
 app.use(errorHandler);
 
-app.listen(port, () => console.log(`API on :${port} — docs at /swagger`));
+await migrateLegacyAccount();
+app.listen(port, () => logger.info('server.started', { port, docsPath: '/swagger' }));

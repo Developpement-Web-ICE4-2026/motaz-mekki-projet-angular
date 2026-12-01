@@ -1,4 +1,5 @@
 import type { ErrorRequestHandler, RequestHandler } from 'express';
+import { logger } from './logger.js';
 
 export class HttpError extends Error {
   constructor(
@@ -16,6 +17,14 @@ export const notFound = (message: string): never => {
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof HttpError) {
+    if (error.status >= 500) {
+      logger.error('http.error', {
+        requestId: res.locals.requestId,
+        statusCode: error.status,
+        code: error.code,
+        message: error.message,
+      });
+    }
     res.status(error.status).json({
       error: { code: error.code, message: error.message },
     });
@@ -36,7 +45,12 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
     return;
   }
 
-  console.error(error);
+  logger.error('http.error', {
+    requestId: res.locals.requestId,
+    statusCode: 500,
+    message: error instanceof Error ? error.message : 'Unknown error',
+    stack: error instanceof Error ? error.stack : undefined,
+  });
   res.status(500).json({
     error: { code: 'INTERNAL_ERROR', message: 'An unexpected error occurred' },
   });

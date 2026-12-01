@@ -64,6 +64,9 @@ export const forepetsHttpInterceptor: HttpInterceptorFn = (request, next) => {
     catchError((error: unknown) => {
       const normalized = normalizeHttpError(error);
       if (error instanceof HttpErrorResponse) {
+        if (error.status === 401 && auth.token()) {
+          auth.logout();
+        }
         return throwError(() => new HttpErrorResponse({
           error: normalized,
           headers: error.headers,

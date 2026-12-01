@@ -11,7 +11,7 @@ describe('Pet routes', () => {
     await TestBed.configureTestingModule({
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
-    TestBed.inject(AuthService).login();
+    TestBed.inject(AuthService).setSession('test-token', new Date(Date.now() + 60_000).toISOString());
   });
 
   it('renders the pet list at /pets', async () => {

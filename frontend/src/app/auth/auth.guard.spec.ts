@@ -1,4 +1,5 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
 import { Router, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { AuthService } from './auth.service';
@@ -9,6 +10,7 @@ describe('authGuard', () => {
     sessionStorage.clear();
     await TestBed.configureTestingModule({
       providers: [
+        provideHttpClient(),
         provideRouter([
           { path: 'login', component: TestLoginComponent },
           { path: 'protected', canActivate: [authGuard], component: TestProtectedComponent },
@@ -27,7 +29,7 @@ describe('authGuard', () => {
   });
 
   it('allows authenticated navigation', async () => {
-    TestBed.inject(AuthService).login();
+    TestBed.inject(AuthService).setSession('test-token', new Date(Date.now() + 60_000).toISOString());
     const harness = await RouterTestingHarness.create('/login');
     await harness.navigateByUrl('/protected');
 

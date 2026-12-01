@@ -5,9 +5,50 @@
     <span class="paw paw-three"></span>
   </div>
   <div class="login-content">
-    <p class="eyebrow">Welcome back</p>
+    <p class="eyebrow">{{ mode() === 'login' ? 'Welcome back' : 'Get started' }}</p>
     <h1 id="login-heading">Your pet care, all in one place.</h1>
-    <p class="subtitle">Continue to manage profiles and keep health records organized.</p>
-    <button type="button" (click)="login()">Continue to ForePets <span aria-hidden="true">→</span></button>
+    <p class="subtitle">
+      {{ mode() === 'login'
+        ? 'Log in to manage profiles and keep health records organized.'
+        : 'Create an account to keep your pets and their health records organized.' }}
+    </p>
+    <form [formGroup]="credentials" (ngSubmit)="login()">
+      <label for="username">Username</label>
+      <input id="username" type="text" formControlName="username" autocomplete="username"
+        [minlength]="mode() === 'register' ? 3 : null"
+        [maxlength]="mode() === 'register' ? 32 : 128" required>
+      @if (credentials.controls.username.touched && credentials.controls.username.errors) {
+        <p class="login-error" role="alert">
+          {{ mode() === 'register'
+            ? 'Username must be 3-32 characters and use only letters, numbers, dots, underscores or hyphens.'
+            : 'Enter a username.' }}
+        </p>
+      }
+      <label for="password">Password</label>
+      <input id="password" type="password" formControlName="password"
+        [autocomplete]="mode() === 'login' ? 'current-password' : 'new-password'"
+        [minlength]="mode() === 'register' ? 8 : null"
+        [maxlength]="mode() === 'register' ? 128 : 1024" required>
+      @if (credentials.controls.password.touched && credentials.controls.password.errors) {
+        <p class="login-error" role="alert">
+          {{ mode() === 'register' ? 'Password must be between 8 and 128 characters.' : 'Enter a password.' }}
+        </p>
+      }
+      @if (errorMessage(); as message) {
+        <p class="login-error" role="alert">{{ message }}</p>
+      }
+      <button type="submit" [disabled]="isSubmitting()">
+        {{ isSubmitting()
+          ? (mode() === 'login' ? 'Signing in…' : 'Creating account…')
+          : (mode() === 'login' ? 'Log in' : 'Create account') }}
+        <span aria-hidden="true">→</span>
+      </button>
+    </form>
+    <p class="account-switch">
+      {{ mode() === 'login' ? 'New to ForePets?' : 'Already have an account?' }}
+      <button type="button" class="link-button" (click)="toggleMode()">
+        {{ mode() === 'login' ? 'Create an account' : 'Log in' }}
+      </button>
+    </p>
   </div>
 </section>

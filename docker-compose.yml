@@ -7,7 +7,9 @@ services:
       PORT: 5000
       DB_PATH: /app/data/forepets.db
       CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:4200}
-      JWT_SECRET: ${JWT_SECRET:-dev-only-secret}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env to a random value of at least 24 characters}
+      AUTH_USERNAME: ${AUTH_USERNAME:-}
+      AUTH_PASSWORD: ${AUTH_PASSWORD:-}
     volumes:
       - api-data:/app/data
     healthcheck:

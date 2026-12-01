@@ -26,6 +26,7 @@ Terminal 1 - API:
 ```bash
 cd backend
 npm install
+export JWT_SECRET="$(openssl rand -hex 32)"
 npm run dev
 ```
 
@@ -61,9 +62,11 @@ npm start
 The browser calls the API through the `/api` proxy. The API exposes pet and health-record resources and Swagger UI.
 
 ## Authentication
-The Angular routes that create or edit pets and health records use the functional `authGuard`.
-When demo access is missing, navigation is redirected to `/login` with the original URL as `returnUrl`.
-The `/login` page grants demo access for the session. This is a frontend demo, not a production authentication system.
+Set `JWT_SECRET` to the output of `openssl rand -hex 32` in the root `.env` file before starting Docker Compose. Users can create accounts from the `/login` page; usernames are unique and passwords are stored as salted scrypt hashes. Login and signup return a signed, eight-hour bearer token that the browser keeps for its session.
+
+All pet and health-record endpoints require authentication, and each account can only read or modify its own pets and records. The SQLite database is stored in the `api-data` Docker volume, so it remains available after `docker compose down` (do not use `docker compose down -v` if you want to keep it). For local development, the database is stored at `backend/data/forepets.db` by default. Existing databases with unowned pets are associated with the legacy `AUTH_USERNAME` / `AUTH_PASSWORD` account during startup when both variables are provided.
+
+The API writes structured JSON request logs to stdout, including request ID, status, and duration. Login success/failure events are logged without usernames, passwords, or authorization headers.
 
 ## Sources
 - Angular, Express, Docker Compose and Swagger documentation used in the project setup

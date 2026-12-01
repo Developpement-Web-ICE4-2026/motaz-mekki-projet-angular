@@ -12,7 +12,7 @@ describe('HealthRecordListPage', () => {
     await TestBed.configureTestingModule({
       providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
-    TestBed.inject(AuthService).login();
+    TestBed.inject(AuthService).setSession('test-token', new Date(Date.now() + 60_000).toISOString());
   });
 
   it('shows only records associated with the pet in the route', async () => {

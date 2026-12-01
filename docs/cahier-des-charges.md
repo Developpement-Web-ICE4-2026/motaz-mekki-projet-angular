@@ -16,7 +16,7 @@ ForePets est une application web permettant de suivre le bien-etre des animaux d
 - **Veterinaire ou accompagnant** : consulte et met a jour les dossiers lors d'un suivi.
 - Besoin : disposer d'informations structurees et liees au bon animal.
 
-Pour cette version, l'application ne prevoit pas de gestion avancee des droits ni de comptes utilisateurs complets. L'authentification est seulement un possible bonus.
+Chaque proprietaire dispose de son propre compte. Les mots de passe sont stockes sous forme de hachages et les animaux ainsi que leurs dossiers de sante sont accessibles uniquement par leur proprietaire. Il n'y a pas de gestion avancee de roles.
 
 ## 3. Périmètre fonctionnel
 
@@ -42,6 +42,7 @@ Pour cette version, l'application ne prevoit pas de gestion avancee des droits n
 
 - Fournir une API REST en JSON sur la base `/api`.
 - Persister les données dans SQLite.
+- Authentifier les comptes et isoler les données par propriétaire.
 - Supprimer automatiquement les dossiers lorsqu'un animal associé est supprimé.
 - Proposer une documentation Swagger de l'API.
 
@@ -49,8 +50,6 @@ Pour cette version, l'application ne prevoit pas de gestion avancee des droits n
 
 - P1 : afficher des indicateurs simples, comme l'évolution du poids.
 - P1 : ajouter un filtre ou une recherche sur la liste des animaux.
-- P1 : ajouter une garde fonctionnelle pour des routes protégées.
-- P2 : ajouter un intercepteur HTTP pour le token et les erreurs.
 - P2 : améliorer l'expérience responsive sur mobile.
 - P2 : ajouter des notifications ou confirmations avant une suppression.
 
@@ -67,6 +66,7 @@ Pour cette version, l'application ne prevoit pas de gestion avancee des droits n
 | P0 | Propriétaire | Ajouter un dossier de santé | Le dossier est lié à un animal existant |
 | P0 | Propriétaire | Modifier un dossier | Les modifications sont enregistrées et visibles |
 | P0 | Propriétaire | Supprimer un dossier | Le dossier est retiré sans supprimer l'animal |
+| P0 | Propriétaire | Créer un compte et se connecter | Les animaux et dossiers de santé restent privés au compte |
 | P1 | Utilisateur | Comprendre les erreurs | Les erreurs HTTP sont lisibles et cohérentes |
 | P1 | Utilisateur | Naviguer facilement | Les écrans permettent les actions CRUD prévues |
 
@@ -83,6 +83,14 @@ Pour cette version, l'application ne prevoit pas de gestion avancee des droits n
 | `birth_date` | date ISO `YYYY-MM-DD` | Facultatif |
 | `weight_kg` | nombre | Facultatif, doit être positif |
 
+### Entité User
+
+| Champ | Type | Règle |
+|---|---|---|
+| `id` | entier | Identifiant technique, unique, généré automatiquement |
+| `username` | texte | Obligatoire, unique, insensible à la casse |
+| `password_hash` | texte | Hachage salé du mot de passe, jamais stocké en clair |
+
 ### Entité HealthRecord
 
 | Champ | Type | Règle |
@@ -93,7 +101,7 @@ Pour cette version, l'application ne prevoit pas de gestion avancee des droits n
 | `record_date` | date ISO `YYYY-MM-DD` | Obligatoire |
 | `notes` | texte | Facultatif |
 
-Les relations sont les suivantes : un animal possède zéro, un ou plusieurs dossiers de santé ; chaque dossier appartient à un seul animal. La suppression d'un animal entraîne la suppression en cascade de ses dossiers.
+Les relations sont les suivantes : un compte possède zéro, un ou plusieurs animaux ; un animal possède zéro, un ou plusieurs dossiers de santé ; chaque dossier appartient à un seul animal. La suppression d'un animal entraîne la suppression en cascade de ses dossiers.
 
 ## 6. Contraintes techniques et livrables
 

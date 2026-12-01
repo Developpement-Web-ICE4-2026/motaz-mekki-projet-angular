@@ -5,6 +5,7 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'pets' },
   {
     path: 'pets',
+    canActivate: [authGuard],
     loadComponent: () => import('./pets/pages/pet-list-page/pet-list-page').then((module) => module.PetListPage),
   },
   {
@@ -19,6 +20,7 @@ export const routes: Routes = [
   },
   {
     path: 'pets/:id',
+    canActivate: [authGuard],
     loadComponent: () => import('./pets/pages/pet-detail-page/pet-detail-page').then((module) => module.PetDetailPage),
     children: [
       {

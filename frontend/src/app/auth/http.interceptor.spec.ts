@@ -23,7 +23,7 @@ describe('forepetsHttpInterceptor', () => {
   });
 
   it('attaches the stored bearer token to API requests', () => {
-    TestBed.inject(AuthService).login('test-token');
+    TestBed.inject(AuthService).setSession('test-token', new Date(Date.now() + 60_000).toISOString());
     const http = TestBed.inject(HttpTestingController);
     TestBed.inject(HttpClient).get('/api/pets').subscribe();
 
@@ -50,5 +50,19 @@ describe('forepetsHttpInterceptor', () => {
       message: 'Pet not found',
       status: 404,
     });
+  });
+
+  it('clears an expired session when an API request is unauthorized', () => {
+    const auth = TestBed.inject(AuthService);
+    auth.setSession('expired-token', new Date(Date.now() + 60_000).toISOString());
+    TestBed.inject(HttpClient).get('/api/pets').subscribe({ error: () => undefined });
+
+    TestBed.inject(HttpTestingController).expectOne('/api/pets').flush(
+      { error: { code: 'UNAUTHORIZED', message: 'A valid bearer token is required' } },
+      { status: 401, statusText: 'Unauthorized' },
+    );
+
+    expect(auth.isAuthenticated()).toBe(false);
+    expect(auth.token()).toBeNull();
   });
 });
