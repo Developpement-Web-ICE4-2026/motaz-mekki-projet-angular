@@ -1,0 +1,277 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{parskip}
+
+\geometry{margin=2.35cm}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!55!black,
+  urlcolor=blue!55!black,
+  pdftitle={ForePets - Rapport de projet},
+  pdfauthor={Mekki Motaz},
+  pdfsubject={Conception, implementation, tests et livraison de ForePets}
+}
+\setlist[itemize]{leftmargin=1.5em, itemsep=0.25em, topsep=0.3em}
+\setlist[enumerate]{leftmargin=1.7em, itemsep=0.25em, topsep=0.3em}
+\lstset{
+  basicstyle=\ttfamily\small,
+  columns=fullflexible,
+  frame=single,
+  breaklines=true,
+  showstringspaces=false,
+  backgroundcolor=\color{gray!6},
+  rulecolor=\color{gray!35}
+}
+\renewcommand{\arraystretch}{1.15}
+
+\begin{document}
+
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+  \centering
+  \vspace*{2.1cm}
+  {\Large Projet individuel\par}
+  \vspace{1.4cm}
+  {\Huge\bfseries ForePets\par}
+  \vspace{0.5cm}
+  {\LARGE Application de suivi du bien-être animal\par}
+  \vspace{1.5cm}
+  \rule{0.72\textwidth}{0.6pt}\par
+  \vspace{0.8cm}
+  {\Large Rapport de projet\par}
+  \vspace{0.4cm}
+  {\large Conception, réalisation, tests et livraison\par}
+  \vfill
+  {\large Mekki Motaz\par}
+  \vspace{0.3cm}
+  {\large 1\textsuperscript{er} décembre 2026\par}
+  \vspace*{1.1cm}
+\end{titlepage}
+
+\hypersetup{pageanchor=true}
+\pagenumbering{roman}
+\tableofcontents
+\newpage
+\pagenumbering{arabic}
+
+\section{Résumé}
+
+ForePets est une application web de gestion des animaux de compagnie et de leur
+historique de santé. Elle permet de consulter et de gérer les animaux ainsi que
+les dossiers associés (visite, vaccin, poids ou note). Le projet associe une
+interface Angular, une API REST Express écrite en TypeScript et une base SQLite.
+L'ensemble peut être construit et lancé avec Docker Compose.
+
+Le périmètre principal couvre les opérations CRUD des deux ressources, la
+validation des données, la documentation OpenAPI et une interface organisée
+autour de pages routées. Les vérifications effectuées pour ce rapport ont
+confirmé la compilation du backend et du frontend ainsi que la réussite des
+21 tests unitaires frontend présents dans 11 fichiers.
+
+\section{Contexte et exigences}
+
+Le besoin est de centraliser les informations d'un animal et de retrouver son
+historique de santé depuis une interface simple. Le propriétaire est l'utilisateur
+principal ; un vétérinaire ou un accompagnant peut également consulter ou mettre
+à jour les informations dans le cadre du suivi. Cette version ne met pas en
+place de comptes utilisateurs ni de rôles complets.
+
+\subsection{Fonctionnalités réalisées}
+
+\begin{itemize}
+  \item Consulter, créer, modifier et supprimer un animal.
+  \item Consulter, créer, modifier et supprimer les dossiers de santé d'un animal.
+  \item Accéder aux ressources par des routes d'interface contenant leurs identifiants.
+  \item Exposer les ressources au format JSON sous \texttt{/api}.
+  \item Persister les données dans SQLite et supprimer en cascade les dossiers
+        lorsqu'un animal est supprimé.
+  \item Documenter l'API avec Swagger UI, disponible sur \texttt{/swagger} et
+        \texttt{/api-docs}.
+\end{itemize}
+
+La recherche et le filtrage de la liste des animaux apparaissent dans les
+documents de conception comme des améliorations optionnelles ; ils ne font pas
+partie des fonctionnalités actuellement livrées.
+
+\subsection{Données métier}
+
+\texttt{Pet} contient un identifiant généré, un nom et une espèce obligatoires,
+ainsi qu'une race, une date de naissance et un poids facultatifs. \texttt{HealthRecord}
+contient un identifiant, la référence obligatoire à un animal, un type, une date
+et des notes facultatives. Les types acceptés sont \texttt{checkup},
+\texttt{vaccine}, \texttt{weight} et \texttt{note}.
+
+La relation est de un-à-plusieurs : un animal peut posséder plusieurs dossiers
+de santé, tandis qu'un dossier appartient à un seul animal. La base vérifie les
+contraintes principales, active les clés étrangères et utilise des index sur
+l'identifiant de l'animal et la date du dossier.
+
+\section{Architecture}
+
+Le système est organisé en trois parties :
+
+\begin{description}[style=nextline,leftmargin=1.4cm]
+  \item[Frontend] Application Angular standalone : pages, composants partagés,
+        routage, formulaires, services HTTP et état réactif.
+  \item[Backend] API Express/TypeScript : routes REST, validation, gestion
+        centralisée des erreurs, génération OpenAPI et accès SQLite.
+  \item[Stockage] Base SQLite locale au service API, placée sur un volume Docker
+        persistant dans le déploiement Compose.
+\end{description}
+
+En mode conteneurisé, Nginx sert les fichiers Angular et transmet les requêtes
+\texttt{/api/} au service API. L'API possède un contrôle de santé ; le service web
+attend que celui-ci soit disponible. Les appels frontend utilisent des chemins
+relatifs, ce qui permet cette configuration de proxy.
+
+\section{Réalisation du frontend}
+
+L'interface est développée avec Angular 22 et TypeScript strict. Les routes
+chargent les pages à la demande : liste et détail des animaux, formulaires
+animaux, liste et détail des dossiers, et formulaires de dossiers. Les identifiants
+des animaux et dossiers sont transmis dans les paramètres de route.
+
+Les services dédiés aux animaux et aux dossiers de santé centralisent les appels
+HTTP. Les stores correspondants maintiennent l'état avec des Signals :
+collections, sélection, chargement et erreurs. Les pages utilisent l'injection
+Angular et ne portent pas directement la logique d'accès réseau.
+
+Les formulaires réactifs valident les champs requis, empêchent les noms composés
+uniquement d'espaces, rejettent les dates de naissance futures et imposent un
+poids positif. L'API vérifie aussi le format calendaire des dates. Le pipe
+personnalisé \texttt{petWeight} formate l'affichage du poids. Le contrôle
+du flux des templates s'appuie sur la syntaxe Angular moderne \texttt{@if} et
+\texttt{@for}.
+
+Une garde fonctionnelle protège les routes de création et de modification. Le
+service d'authentification actuel accorde un accès de démonstration conservé dans
+la session du navigateur. L'intercepteur peut ajouter un jeton Bearer aux appels
+API et normalise les erreurs HTTP. Ces mécanismes sont côté frontend : ils ne
+constituent pas une authentification ni une autorisation sécurisée côté serveur.
+
+\section{Réalisation du backend et de l'API}
+
+Le backend utilise Node.js 24, Express 5 et TypeScript. Les routes sont séparées
+entre les animaux et leurs dossiers de santé. Les opérations exposées sont :
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+\textbf{Méthode} & \textbf{Route} & \textbf{Résultat nominal}\\
+\midrule
+GET & \texttt{/pets}, \texttt{/pets/\{id\}} & 200\\
+POST & \texttt{/pets} & 201\\
+PUT, DELETE & \texttt{/pets/\{id\}} & 200, 204\\
+GET & \texttt{/pets/\{petId\}/health-records[ /\{id\}]} & 200\\
+POST & \texttt{/pets/\{petId\}/health-records} & 201\\
+PUT, DELETE & \texttt{/pets/\{petId\}/health-records/\{id\}} & 200, 204\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Les entrées sont vérifiées avant écriture : identifiants positifs, champs
+obligatoires, dates, poids et valeurs autorisées du type de dossier. Les erreurs
+renvoient un objet JSON stable avec un code et un message ; les données invalides
+reçoivent une réponse 400 et les ressources absentes une réponse 404. La
+documentation OpenAPI décrit les paramètres, corps de requête et réponses des
+routes.
+
+\section{Déploiement et exploitation}
+
+Les deux images Docker sont construites en plusieurs étapes. L'image backend
+compile TypeScript, ne conserve que les dépendances de production et lance le
+processus avec un utilisateur non privilégié. L'image frontend compile
+l'application Angular puis sert le résultat avec Nginx. Docker Compose orchestre
+les services web et API, publie les ports configurables et conserve SQLite dans
+un volume nommé.
+
+Les paramètres d'environnement sont documentés dans \texttt{.env.example} :
+ports, origine CORS, chemin de base de données et clé de jeton. Le fichier
+\texttt{.env} local n'est pas destiné au dépôt. La configuration inclut une
+valeur de développement pour le secret dans Compose ; elle ne doit pas être
+utilisée en production. Comme l'authentification serveur n'est pas implémentée,
+le déploiement livré est une démonstration pédagogique, et non un service prêt
+pour des données personnelles réelles.
+
+Le README décrit le lancement local et par Docker Compose. Les adresses par
+défaut sont \url{http://localhost:4200} pour l'application,
+\url{http://localhost:5000/api} pour l'API et
+\url{http://localhost:5000/swagger} pour Swagger UI.
+
+\section{Tests et vérifications}
+
+Les vérifications ont été exécutées dans le dépôt le 1\textsuperscript{er}
+décembre 2026.
+
+\begin{center}
+\begin{tabularx}{\textwidth}{@{}Xll@{}}
+\toprule
+\textbf{Vérification} & \textbf{Commande} & \textbf{Résultat}\\
+\midrule
+Backend build & \texttt{cd backend \&\& npm run build} & Réussi\\
+Tests frontend & \texttt{cd frontend \&\& npm test} (surveillance désactivée) &
+21 réussis, 11 fichiers\\
+Frontend build & \texttt{cd frontend \&\& npm run build} & Réussi\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Les tests frontend couvrent notamment les stores et leurs opérations CRUD, les
+routes et formulaires, les composants partagés, le pipe de poids, la garde et
+l'intercepteur HTTP. Le backend ne déclare pas de suite de tests automatisés
+dans son manifeste npm ; sa vérification rapportée ici est la compilation
+TypeScript. Aucun test de bout en bout avec les conteneurs n'est revendiqué.
+
+\section{Bilan et améliorations possibles}
+
+Le projet fournit une chaîne cohérente de bout en bout pour les fonctions
+principales : interface routée, état réactif, API documentée, persistance
+relationnelle et configuration Docker. Les validations des deux côtés et les
+codes HTTP rendent les erreurs de saisie et de ressource absente explicites.
+
+Les prochaines étapes recommandées sont :
+\begin{itemize}
+  \item ajouter des tests d'intégration API couvrant les cas nominaux, les erreurs
+        de validation et la suppression en cascade ;
+  \item remplacer l'accès de démonstration par une authentification et une
+        autorisation vérifiées par le backend avant tout usage réel ;
+  \item ajouter la recherche/filtrage des animaux et compléter les scénarios
+        d'intégration et d'accessibilité ;
+  \item effectuer une validation de déploiement Docker de bout en bout et
+        configurer tous les secrets hors du dépôt.
+\end{itemize}
+
+\section{Conclusion}
+
+ForePets répond au besoin pédagogique de gérer des animaux et leur historique
+de santé avec une application web Angular, une API REST TypeScript et une base
+SQLite. Les builds frontend et backend et l'ensemble des tests frontend
+existants passent. Le projet est livrable en local ou avec Docker Compose. Les
+limites de sécurité et l'absence de tests backend automatisés sont identifiées
+afin de distinguer clairement la démonstration réalisée d'une future version de
+production.
+
+\section*{Références du projet}
+\addcontentsline{toc}{section}{Références du projet}
+\begin{itemize}
+  \item \texttt{README.md} : installation, démarrage et architecture générale.
+  \item \texttt{docs/cahier-des-charges.md} : utilisateurs, périmètre et critères.
+  \item \texttt{docs/api-conception.md} : schéma relationnel, routes et erreurs.
+  \item \texttt{backend/src/routes/} et \texttt{backend/src/db.ts} : routes et persistance.
+  \item \texttt{frontend/src/app/} : routes, pages, services, stores et tests.
+  \item \texttt{docker-compose.yml}, \texttt{backend/Dockerfile} et
+        \texttt{frontend/Dockerfile} : déploiement conteneurisé.
+\end{itemize}
+
+\end{document}
