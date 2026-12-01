@@ -1,0 +1,31 @@
+<section aria-labelledby="records-heading">
+  <div class="heading">
+    <h2 id="records-heading">Health records</h2>
+    @if (petId(); as id) {
+      <a class="button" [routerLink]="['/pets', id, 'records', 'new']">Add record</a>
+    }
+  </div>
+
+  @if (petId(); as id) {
+    @if (records().length) {
+      <ul>
+        @for (record of records(); track record.id) {
+          <li>
+            <app-health-record-card
+              [record]="record"
+              (editRequested)="editRecord($event)"
+            />
+            <div class="actions">
+              <a [routerLink]="['/pets', id, 'records', record.id]">View record</a>
+              <button type="button" class="danger" (click)="deleteRecord(record.id)">Delete</button>
+            </div>
+          </li>
+        }
+      </ul>
+    } @else {
+      <p>No health records for this pet yet.</p>
+    }
+  } @else {
+    <p>A valid pet ID is required to view health records.</p>
+  }
+</section>

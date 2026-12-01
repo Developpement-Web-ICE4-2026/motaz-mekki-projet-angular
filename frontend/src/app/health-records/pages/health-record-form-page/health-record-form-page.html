@@ -1,0 +1,43 @@
+<section aria-labelledby="form-heading">
+  @if (petId(); as id) {
+    @if (isEdit() && !record()) {
+      <h2 id="form-heading">Health record not found</h2>
+      <a [routerLink]="['/pets', id, 'records']">Back to records</a>
+    } @else {
+      <h2 id="form-heading">{{ isEdit() ? 'Edit health record' : 'Add health record' }}</h2>
+      <p>For pet ID: {{ id }}</p>
+      <form [formGroup]="form" (ngSubmit)="save()">
+        <label for="record-type">Type</label>
+        <select id="record-type" formControlName="type">
+          <option value="checkup">Checkup</option>
+          <option value="vaccine">Vaccine</option>
+          <option value="weight">Weight</option>
+          <option value="note">Note</option>
+        </select>
+        @if (form.controls.type.touched && form.controls.type.invalid) {
+          <p class="error">Choose a record type.</p>
+        }
+
+        <label for="record-date">Date</label>
+        <input id="record-date" type="date" formControlName="record_date" required />
+        @if (form.controls.record_date.touched && form.controls.record_date.invalid) {
+          <p class="error">A date is required.</p>
+        }
+
+        <label for="record-notes">Notes</label>
+        <textarea id="record-notes" rows="4" formControlName="notes"></textarea>
+
+        @if (errorMessage(); as message) {
+          <p class="error" role="alert">{{ message }}</p>
+        }
+        <div class="actions">
+          <a [routerLink]="['/pets', id, 'records']">Cancel</a>
+          <button type="submit">{{ isEdit() ? 'Save changes' : 'Create record' }}</button>
+        </div>
+      </form>
+    }
+  } @else {
+    <h2 id="form-heading">Health records unavailable</h2>
+    <p class="error">A valid pet ID is required.</p>
+  }
+</section>

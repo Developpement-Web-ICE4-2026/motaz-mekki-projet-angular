@@ -1,0 +1,21 @@
+<section aria-labelledby="record-heading">
+  @if (record(); as record) {
+    <h2 id="record-heading">{{ record.type }}</h2>
+    <p>Pet ID: {{ record.pet_id }}</p>
+    <p>Date: <time [attr.datetime]="record.record_date">{{ record.record_date }}</time></p>
+    @if (record.notes) {
+      <h3>Notes</h3>
+      <p>{{ record.notes }}</p>
+    }
+    <div class="actions">
+      <a [routerLink]="['/pets', record.pet_id, 'records']">Back to records</a>
+      <a [routerLink]="['/pets', record.pet_id, 'records', record.id, 'edit']">Edit</a>
+      <button type="button" class="danger" (click)="deleteRecord()">Delete</button>
+    </div>
+  } @else {
+    <h2 id="record-heading">Health record not found</h2>
+    @if (petId(); as id) {
+      <a [routerLink]="['/pets', id, 'records']">Back to records</a>
+    }
+  }
+</section>
