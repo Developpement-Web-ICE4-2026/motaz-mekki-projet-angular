@@ -33,6 +33,3 @@ Individual Angular course project: a web app to track pets' well-being.
 - Small, focused changes; explain non-obvious choices in a short comment
 - Use English identifiers; clear commit-ready diffs
 - The student must understand and defend all code: prefer simple solutions, and explain them
-
-# Developpement
-- always do one task at a time , when prompted to do so, commit with ii-Momo as the user, and push to the remote repo

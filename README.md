@@ -18,6 +18,9 @@ docker compose up --build
 ## Swagger UI
 _Add a screenshot here (docs/swagger.png)._
 
+## Project specification
+- [Cahier des charges](docs/cahier-des-charges.md)
+
 ## Architecture
 _Short description: Angular frontend, Express API, SQLite volume._
 
