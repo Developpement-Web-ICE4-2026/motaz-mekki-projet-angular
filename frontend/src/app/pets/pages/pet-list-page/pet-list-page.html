@@ -29,13 +29,55 @@
       </div>
     }
   } @else {
-    <div class="pet-grid">
-      @for (pet of store.pets(); track pet.id) {
-        <app-pet-card
-          [pet]="pet"
-          (viewRequested)="openPet($event)"
+    <div class="pet-filters" aria-label="Search and filter pets">
+      <label class="filter-field search-field" for="pet-search">
+        <span>Search pets</span>
+        <input
+          id="pet-search"
+          type="search"
+          placeholder="Name, species, or breed"
+          [value]="searchTerm()"
+          (input)="onSearchInput($event)"
         />
+      </label>
+      <label class="filter-field" for="species-filter">
+        <span>Species</span>
+        <select id="species-filter" [value]="speciesFilter()" (change)="onSpeciesChange($event)">
+          <option value="">All species</option>
+          @for (species of speciesOptions(); track species) {
+            <option [value]="species">{{ species }}</option>
+          }
+        </select>
+      </label>
+      <label class="filter-field" for="breed-filter">
+        <span>Breed</span>
+        <select id="breed-filter" [value]="breedFilter()" (change)="onBreedChange($event)">
+          <option value="">All breeds</option>
+          @for (breed of breedOptions(); track breed) {
+            <option [value]="breed">{{ breed }}</option>
+          }
+        </select>
+      </label>
+      @if (searchTerm() || speciesFilter() || breedFilter()) {
+        <button class="clear-filters" type="button" (click)="clearFilters()">Clear filters</button>
       }
     </div>
+
+    @if (filteredPets().length === 0) {
+      <div class="empty-state no-results" role="status">
+        <h2>No pets found</h2>
+        <p>Try a different search or clear your filters.</p>
+        <button class="clear-filters" type="button" (click)="clearFilters()">Clear filters</button>
+      </div>
+    } @else {
+      <div class="pet-grid">
+        @for (pet of filteredPets(); track pet.id) {
+          <app-pet-card
+            [pet]="pet"
+            (viewRequested)="openPet($event)"
+          />
+        }
+      </div>
+    }
   }
 </section>
