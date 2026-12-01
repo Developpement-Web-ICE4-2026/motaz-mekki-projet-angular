@@ -1,0 +1,7 @@
+<section aria-labelledby="pet-heading">
+  <h2 id="pet-heading">Pet details</h2>
+  @if (petId(); as id) {
+    <p>Selected pet ID: {{ id }}</p>
+  }
+  <a routerLink="/pets">Back to pets</a>
+</section>

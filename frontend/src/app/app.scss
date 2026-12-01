@@ -1,5 +1,31 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem clamp(1rem, 5vw, 4rem);
+  border-bottom: 1px solid #d5ded8;
+}
+
+h1 {
+  margin: 0;
+  color: #246b45;
+  font-size: 1.5rem;
+}
+
+a {
+  color: #246b45;
+  font-weight: 600;
+}
+
 main {
-  min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  width: min(100% - 2rem, 60rem);
+  margin: 2rem auto;
+}
+
+@media (max-width: 480px) {
+  header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
