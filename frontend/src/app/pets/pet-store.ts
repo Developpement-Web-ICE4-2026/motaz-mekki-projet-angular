@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { tap } from 'rxjs';
 import { Pet } from '../shared/models/pet.model';
 import { PetDraft, PetService } from './pet.service';
@@ -6,7 +6,13 @@ import { PetDraft, PetService } from './pet.service';
 @Injectable({ providedIn: 'root' })
 export class PetStore {
   private readonly petList = signal<Pet[]>([]);
+  private readonly selectedPetIdState = signal<number | null>(null);
   readonly pets = this.petList.asReadonly();
+  readonly selectedPetId = this.selectedPetIdState.asReadonly();
+  readonly selectedPet = computed(() => {
+    const id = this.selectedPetIdState();
+    return id === null ? undefined : this.petList().find((pet) => pet.id === id);
+  });
   readonly loading = signal(false);
   readonly errorMessage = signal<string | null>(null);
   private readonly service = inject(PetService);
@@ -25,7 +31,16 @@ export class PetStore {
     return this.pets().find((pet) => pet.id === id);
   }
 
+  select(id: number): void {
+    this.selectedPetIdState.set(id);
+  }
+
+  clearSelection(): void {
+    this.selectedPetIdState.set(null);
+  }
+
   loadOne(id: number): void {
+    this.select(id);
     this.loading.set(true);
     this.errorMessage.set(null);
     this.service.get(id).subscribe({
@@ -41,8 +56,11 @@ export class PetStore {
 
   create(draft: PetDraft) {
     return this.service.create(draft).pipe(
-      tap((pet) => this.petList.update((pets) => [...pets, pet]),
-    ));
+      tap((pet) => {
+        this.petList.update((pets) => [...pets, pet]);
+        this.select(pet.id);
+      }),
+    );
   }
 
   update(id: number, draft: PetDraft) {
@@ -54,7 +72,12 @@ export class PetStore {
 
   delete(id: number) {
     return this.service.delete(id).pipe(
-      tap(() => this.petList.update((pets) => pets.filter((pet) => pet.id !== id))),
+      tap(() => {
+        this.petList.update((pets) => pets.filter((pet) => pet.id !== id));
+        if (this.selectedPetIdState() === id) {
+          this.clearSelection();
+        }
+      }),
     );
   }
 }

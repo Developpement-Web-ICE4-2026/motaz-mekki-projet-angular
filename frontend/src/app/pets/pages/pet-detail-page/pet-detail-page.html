@@ -2,7 +2,7 @@
   <h2 id="pet-heading">Pet details</h2>
   @if (petId(); as id) {
     <p>Selected pet ID: {{ id }}</p>
-    @if (pet(id); as selectedPet) {
+    @if (store.selectedPet(); as selectedPet) {
       <h3>{{ selectedPet.name }}</h3>
       <p>{{ selectedPet.species }}</p>
       <p>{{ selectedPet.weight_kg | petWeight }}</p>

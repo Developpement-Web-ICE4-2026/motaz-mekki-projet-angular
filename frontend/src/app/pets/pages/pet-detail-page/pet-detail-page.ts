@@ -27,9 +27,4 @@ export class PetDetailPage {
       }
     });
   }
-
-  pet(id: string) {
-    const numericId = Number(id);
-    return Number.isInteger(numericId) ? this.store.find(numericId) : undefined;
-  }
 }

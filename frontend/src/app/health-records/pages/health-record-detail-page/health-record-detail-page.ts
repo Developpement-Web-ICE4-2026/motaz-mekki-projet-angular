@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
@@ -22,11 +22,7 @@ export class HealthRecordDetailPage {
     this.route.paramMap.pipe(map((params) => parseId(params.get('recordId')))),
     { initialValue: null },
   );
-  readonly record = computed(() => {
-    const petId = this.petId();
-    const recordId = this.recordId();
-    return petId === null || recordId === null ? undefined : this.store.find(petId, recordId);
-  });
+  readonly record = this.store.selectedRecord;
 
   constructor() {
     const petId = this.petId();

@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { tap } from 'rxjs';
 import { HealthRecord } from '../shared/models/health-record.model';
 import { HealthRecordDraft as ServiceDraft, HealthRecordService } from './health-record.service';
@@ -8,7 +8,18 @@ export type HealthRecordDraft = ServiceDraft;
 @Injectable({ providedIn: 'root' })
 export class HealthRecordStore {
   private readonly recordList = signal<HealthRecord[]>([]);
+  private readonly selectedRecordIdState = signal<{ petId: number; recordId: number } | null>(null);
   readonly records = this.recordList.asReadonly();
+  readonly selectedRecordId = this.selectedRecordIdState.asReadonly();
+  readonly selectedRecord = computed(() => {
+    const selection = this.selectedRecordIdState();
+    if (selection === null) {
+      return undefined;
+    }
+    return this.recordList().find((record) =>
+      record.pet_id === selection.petId && record.id === selection.recordId,
+    );
+  });
   readonly loading = signal(false);
   readonly errorMessage = signal<string | null>(null);
   private readonly service = inject(HealthRecordService);
@@ -28,6 +39,7 @@ export class HealthRecordStore {
   }
 
   loadOne(petId: number, recordId: number): void {
+    this.selectRecord(petId, recordId);
     this.loading.set(true);
     this.errorMessage.set(null);
     this.service.get(petId, recordId).subscribe({
@@ -48,10 +60,21 @@ export class HealthRecordStore {
     return this.records().find((record) => record.pet_id === petId && record.id === recordId);
   }
 
+  selectRecord(petId: number, recordId: number): void {
+    this.selectedRecordIdState.set({ petId, recordId });
+  }
+
+  clearSelection(): void {
+    this.selectedRecordIdState.set(null);
+  }
+
   create(petId: number, draft: HealthRecordDraft) {
     return this.service.create(petId, draft).pipe(
-      tap((record) => this.recordList.update((records) => [...records, record]),
-    ));
+      tap((record) => {
+        this.recordList.update((records) => [...records, record]);
+        this.selectRecord(record.pet_id, record.id);
+      }),
+    );
   }
 
   update(petId: number, recordId: number, draft: HealthRecordDraft) {
@@ -64,9 +87,15 @@ export class HealthRecordStore {
 
   delete(petId: number, recordId: number) {
     return this.service.delete(petId, recordId).pipe(
-      tap(() => this.recordList.update((records) => records.filter(
-        (record) => record.pet_id !== petId || record.id !== recordId,
-      ))),
+      tap(() => {
+        this.recordList.update((records) => records.filter(
+          (record) => record.pet_id !== petId || record.id !== recordId,
+        ));
+        const selection = this.selectedRecordIdState();
+        if (selection?.petId === petId && selection.recordId === recordId) {
+          this.clearSelection();
+        }
+      }),
     );
   }
 }
