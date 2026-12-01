@@ -4,6 +4,8 @@ import path from 'node:path';
 import swaggerJsdoc from 'swagger-jsdoc';
 import swaggerUi from 'swagger-ui-express';
 import './db.js';
+import { errorHandler } from './errors.js';
+import { petsRouter } from './routes/pets.js';
 
 const app = express();
 const port = Number(process.env.PORT ?? 5000);
@@ -36,7 +38,7 @@ app.use('/swagger', swaggerUi.serve, swaggerUi.setup(spec));
  *         description: API is up
  */
 app.get('/api/health', (_req, res) => res.json({ status: 'ok' }));
-
-// TODO: app.use('/api/pets', petsRouter); app.use('/api/records', recordsRouter);
+app.use('/api/pets', petsRouter);
+app.use(errorHandler);
 
 app.listen(port, () => console.log(`API on :${port} — docs at /swagger`));
