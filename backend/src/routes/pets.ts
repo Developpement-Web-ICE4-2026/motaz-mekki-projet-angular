@@ -2,8 +2,10 @@ import { Router } from 'express';
 import { db } from '../db.js';
 import { asyncHandler, notFound } from '../errors.js';
 import { requireId, validatePet } from '../validation.js';
+import { healthRecordsRouter } from './health-records.js';
 
 export const petsRouter = Router();
+petsRouter.use('/:petId/health-records', healthRecordsRouter);
 
 /**
  * @openapi
