@@ -1,21 +1,25 @@
-# Mekki Motaz - Projet Angular
+# ForePets
 
-## Description
-Web application developed as part of the Angular development module.
+Web app to track your pets' well-being. Angular + Express + SQLite, containerized with Docker.
 
-## Technologies
-- Angular 22
-- TypeScript
-- REST API (to be determined)
-- Docker
-- Git / GitHub
+## Prerequisites
+- Docker and Docker Compose
 
-## Project Structure
-- frontend/: Angular application
-- backend/: REST API
-- docs/: Technical documentation
-- rapport/: Project report
-- presentation/: Presentation slides
+## Run
+```bash
+cp .env.example .env
+docker compose up --build
+```
 
-## Getting Started
-Deployment instructions will be added later.
+## URLs
+- Application: http://localhost:4200
+- Swagger UI: http://localhost:5000/swagger
+
+## Swagger UI
+_Add a screenshot here (docs/swagger.png)._
+
+## Architecture
+_Short description: Angular frontend, Express API, SQLite volume._
+
+## Sources and AI assistance
+_Cite external sources and mention GitHub Copilot usage._
