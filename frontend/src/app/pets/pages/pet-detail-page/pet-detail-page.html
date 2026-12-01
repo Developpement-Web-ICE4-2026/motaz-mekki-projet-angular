@@ -2,6 +2,10 @@
   <h2 id="pet-heading">Pet details</h2>
   @if (petId(); as id) {
     <p>Selected pet ID: {{ id }}</p>
+    @if (pet(id); as selectedPet) {
+      <h3>{{ selectedPet.name }}</h3>
+      <p>{{ selectedPet.species }}</p>
+    }
     <a [routerLink]="['/pets', id, 'records']">Health records</a>
   }
   <p><a routerLink="/pets">Back to pets</a></p>

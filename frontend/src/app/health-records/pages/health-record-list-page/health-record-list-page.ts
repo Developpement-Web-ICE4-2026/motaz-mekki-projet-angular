@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, effect, inject } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { HealthRecordCardComponent } from '../../../shared/components/health-record-card/health-record-card';
 import { HealthRecordStore } from '../../health-record-store';
@@ -19,6 +19,15 @@ export class HealthRecordListPage {
     const petId = this.petId();
     return petId === null ? [] : this.store.forPet(petId);
   });
+
+  constructor() {
+    effect(() => {
+      const petId = this.petId();
+      if (petId !== null) {
+        this.store.loadForPet(petId);
+      }
+    });
+  }
 
   editRecord(recordId: number): void {
     const petId = this.requirePetId();

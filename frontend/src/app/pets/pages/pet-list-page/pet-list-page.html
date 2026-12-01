@@ -1,4 +1,14 @@
 <section aria-labelledby="pets-heading">
   <h2 id="pets-heading">Your pets</h2>
-  <p>No pets to show yet.</p>
+  @if (store.pets().length === 0) {
+    <p>No pets to show yet.</p>
+  } @else {
+    @for (pet of store.pets(); track pet.id) {
+      <article>
+        <h3>{{ pet.name }}</h3>
+        <p>{{ pet.species }}@if (pet.breed) { - {{ pet.breed }} } </p>
+        <a [routerLink]="['/pets', pet.id]">View details</a>
+      </article>
+    }
+  }
 </section>
