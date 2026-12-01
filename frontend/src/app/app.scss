@@ -1,31 +1,132 @@
-header {
+.site-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem clamp(1rem, 5vw, 4rem);
-  border-bottom: 1px solid #d5ded8;
+  min-height: 4.75rem;
+  padding: 0.75rem clamp(1rem, 5vw, 4.5rem);
+  border-bottom: 1px solid rgba(221, 229, 223, 0.9);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(14px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
 }
 
-h1 {
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand h1,
+.brand small {
+  display: block;
+}
+
+.brand h1 {
   margin: 0;
-  color: #246b45;
-  font-size: 1.5rem;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
 }
 
-a {
-  color: #246b45;
-  font-weight: 600;
+.brand small {
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
-main {
-  width: min(100% - 2rem, 60rem);
-  margin: 2rem auto;
+.brand-mark {
+  position: relative;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.85rem;
+  background: var(--green);
+  box-shadow: 0 7px 18px rgba(31, 107, 79, 0.16);
 }
 
-@media (max-width: 480px) {
-  header {
-    align-items: flex-start;
-    flex-direction: column;
+.brand-mark::after {
+  content: "";
+  position: absolute;
+  left: 0.92rem;
+  bottom: 0.55rem;
+  width: 0.72rem;
+  height: 0.58rem;
+  border-radius: 55% 55% 48% 48%;
+  background: #fff;
+  transform: rotate(45deg);
+}
+
+.brand-mark span {
+  position: absolute;
+  width: 0.42rem;
+  height: 0.48rem;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.brand-mark span:nth-child(1) { left: 0.58rem; top: 0.52rem; }
+.brand-mark span:nth-child(2) { left: 1.08rem; top: 0.32rem; }
+.brand-mark span:nth-child(3) { right: 0.52rem; top: 0.52rem; }
+.brand-mark span:nth-child(4) { right: 0.82rem; bottom: 0.32rem; }
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.main-nav a,
+.logout {
+  border: 0;
+  border-radius: 999px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 0.92rem;
+  font-weight: 750;
+  text-decoration: none;
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+}
+
+.main-nav a.active {
+  color: var(--green);
+  background: var(--green-soft);
+}
+
+.main-nav .login-link,
+.main-nav .logout {
+  margin-left: 0.25rem;
+  color: #fff;
+  background: var(--green);
+}
+
+.page-shell {
+  width: min(100% - 2rem, 68rem);
+  margin: 2.25rem auto 4rem;
+}
+
+@media (max-width: 560px) {
+  .site-header {
+    min-height: 4.25rem;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .main-nav a,
+  .logout {
+    padding-inline: 0.7rem;
+  }
+
+  .page-shell {
+    width: min(100% - 1.25rem, 68rem);
+    margin-top: 1.25rem;
   }
 }

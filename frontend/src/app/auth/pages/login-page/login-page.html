@@ -1,5 +1,13 @@
-<section>
-  <h2>ForePets access</h2>
-  <p>Use demo access to create or modify pets and health records.</p>
-  <button type="button" (click)="login()">Continue</button>
+<section class="login-card" aria-labelledby="login-heading">
+  <div class="login-art" aria-hidden="true">
+    <span class="paw paw-one"></span>
+    <span class="paw paw-two"></span>
+    <span class="paw paw-three"></span>
+  </div>
+  <div class="login-content">
+    <p class="eyebrow">Welcome back</p>
+    <h1 id="login-heading">Your pet care, all in one place.</h1>
+    <p class="subtitle">Continue to manage profiles and keep health records organized.</p>
+    <button type="button" (click)="login()">Continue to ForePets <span aria-hidden="true">→</span></button>
+  </div>
 </section>

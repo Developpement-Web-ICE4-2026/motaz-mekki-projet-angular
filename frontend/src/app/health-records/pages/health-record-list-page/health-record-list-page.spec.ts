@@ -90,7 +90,7 @@ describe('HealthRecordListPage', () => {
     await harness.fixture.whenStable();
     expect(harness.routeNativeElement?.textContent).toContain('First visit');
 
-    harness.routeNativeElement?.querySelector<HTMLButtonElement>('.card button')?.click();
+    harness.routeNativeElement?.querySelector<HTMLButtonElement>('.record-actions button')?.click();
     await harness.fixture.whenStable();
     const editForm = harness.routeNativeElement!;
     const editedNotes = editForm.querySelector<HTMLTextAreaElement>('#record-notes')!;
@@ -121,6 +121,6 @@ describe('HealthRecordListPage', () => {
     await harness.fixture.whenStable();
     harness.fixture.detectChanges();
 
-    expect(harness.routeNativeElement?.textContent).toContain('No health records for this pet yet.');
+    expect(harness.routeNativeElement?.textContent).toContain('No health records yet');
   });
 });

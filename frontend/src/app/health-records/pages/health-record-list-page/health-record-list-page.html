@@ -1,35 +1,41 @@
 <section aria-labelledby="records-heading">
-  <div class="heading">
-    <h2 id="records-heading">Health records</h2>
+  <a class="back-link" [routerLink]="petId() ? ['/pets', petId()] : ['/pets']"><span aria-hidden="true">←</span> Back to pet</a>
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Health journal</p>
+      <h1 id="records-heading">Health records</h1>
+      <p class="subtitle">Visits, vaccines, notes, and weight history.</p>
+    </div>
     @if (petId(); as id) {
-      <a class="button" [routerLink]="['/pets', id, 'records', 'new']">Add record</a>
+      <a class="primary-action" [routerLink]="['/pets', id, 'records', 'new']"><span aria-hidden="true">+</span> Add record</a>
     }
   </div>
 
   @if (store.loading()) {
-    <p role="status">Loading health records...</p>
+    <div class="state-card" role="status"><span class="spinner" aria-hidden="true"></span>Loading health records...</div>
   }
   @if (store.errorMessage(); as message) {
-    <p class="error" role="alert">{{ message }}</p>
+    <p class="error state-card" role="alert">{{ message }}</p>
   }
   @if (petId(); as id) {
     @if (records().length) {
-      <ul>
+      <div class="record-grid">
         @for (record of records(); track record.id) {
-          <li>
-            <app-health-record-card
-              [record]="record"
-              (editRequested)="editRecord($event)"
-            />
-            <div class="actions">
-              <a [routerLink]="['/pets', id, 'records', record.id]">View record</a>
-              <button type="button" class="danger" (click)="deleteRecord(record.id)">Delete</button>
-            </div>
-          </li>
+          <app-health-record-card
+            [record]="record"
+            (editRequested)="editRecord($event)"
+            (viewRequested)="viewRecord($event)"
+            (deleteRequested)="deleteRecord($event)"
+          />
         }
-      </ul>
+      </div>
     } @else {
-      <p>No health records for this pet yet.</p>
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">+</span>
+        <h2>No health records yet</h2>
+        <p>Start this pet's wellness journal with their first visit or note.</p>
+        <a class="primary-action" [routerLink]="['/pets', id, 'records', 'new']">Add the first record</a>
+      </div>
     }
   } @else {
     <p>A valid pet ID is required to view health records.</p>

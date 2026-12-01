@@ -1,16 +1,40 @@
-<section aria-labelledby="pet-heading">
-  <h2 id="pet-heading">Pet details</h2>
+<section class="pet-detail" aria-labelledby="pet-heading">
+  <a class="back-link" routerLink="/pets"><span aria-hidden="true">←</span> All pets</a>
   @if (petId(); as id) {
-    <p>Selected pet ID: {{ id }}</p>
+    <p class="sr-only">Selected pet ID: {{ id }}</p>
     @if (store.selectedPet(); as selectedPet) {
-      <h3>{{ selectedPet.name }}</h3>
-      <p>{{ selectedPet.species }}</p>
-      <p>{{ selectedPet.weight_kg | petWeight }}</p>
-      <a [routerLink]="['/pets', id, 'edit']">Edit pet</a>
+      <div class="profile-card">
+        <div class="profile-avatar" aria-hidden="true">{{ selectedPet.name.charAt(0).toUpperCase() }}</div>
+        <div class="profile-main">
+          <p class="eyebrow">Pet profile</p>
+          <h1 id="pet-heading">{{ selectedPet.name }}</h1>
+          <p class="species">{{ selectedPet.species }}@if (selectedPet.breed) { · {{ selectedPet.breed }} }</p>
+        </div>
+        <a class="edit-action" [routerLink]="['/pets', id, 'edit']">Edit profile</a>
+      </div>
+
+      <div class="detail-grid">
+        <article class="detail-card">
+          <p class="label">Weight</p>
+          <strong>{{ selectedPet.weight_kg | petWeight }}</strong>
+        </article>
+        <article class="detail-card">
+          <p class="label">Birth date</p>
+          <strong>{{ selectedPet.birth_date || 'Not recorded' }}</strong>
+        </article>
+        <article class="detail-card records-card">
+          <div>
+            <p class="label">Health journal</p>
+            <strong>View all records</strong>
+          </div>
+          <a [routerLink]="['/pets', id, 'records']" aria-label="View health records">→</a>
+        </article>
+      </div>
+      <p class="sr-only">Selected pet ID: {{ id }}</p>
+    } @else {
+      <div class="state-card" role="status">Loading pet details...</div>
     }
-    <a [routerLink]="['/pets', id, 'records']">Health records</a>
   }
-  <p><a routerLink="/pets">Back to pets</a></p>
 </section>
 
 <router-outlet />

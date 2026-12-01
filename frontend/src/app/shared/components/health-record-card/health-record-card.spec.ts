@@ -25,7 +25,7 @@ describe('HealthRecordCardComponent', () => {
     fixture.detectChanges();
 
     expect(fixture.nativeElement.textContent).toContain('Annual examination');
-    (fixture.nativeElement.querySelector('button') as HTMLButtonElement).click();
+    (fixture.nativeElement.querySelector('.record-actions button') as HTMLButtonElement).click();
     fixture.detectChanges();
 
     expect(fixture.componentInstance.editedRecordId).toBe(12);

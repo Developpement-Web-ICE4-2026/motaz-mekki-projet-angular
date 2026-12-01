@@ -1,21 +1,41 @@
-<section aria-labelledby="pets-heading">
-  <h2 id="pets-heading">Your pets</h2>
-  <p><a routerLink="/pets/new">Add a pet</a></p>
+<section class="pet-list-page" aria-labelledby="pets-heading">
+  <div class="page-heading">
+    <div>
+      <p class="eyebrow">Pet care dashboard</p>
+      <h1 id="pets-heading">Your pets</h1>
+      <p class="subtitle">Keep track of every member of your family.</p>
+    </div>
+    <a class="primary-action" routerLink="/pets/new">
+      <span aria-hidden="true">+</span> Add pet
+    </a>
+  </div>
+
   @if (store.loading()) {
-    <p role="status">Loading pets...</p>
+    <div class="state-card" role="status">
+      <span class="spinner" aria-hidden="true"></span>
+      Loading pets...
+    </div>
   }
   @if (store.errorMessage(); as message) {
-    <p class="error" role="alert">{{ message }}</p>
+    <p class="error state-card" role="alert">{{ message }}</p>
   }
   @if (store.pets().length === 0) {
-    <p>No pets to show yet.</p>
-  } @else {
-    @for (pet of store.pets(); track pet.id) {
-      <article>
-        <h3>{{ pet.name }}</h3>
-        <p>{{ pet.species }}@if (pet.breed) { - {{ pet.breed }} } </p>
-        <a [routerLink]="['/pets', pet.id]">View details</a>
-      </article>
+    @if (!store.loading()) {
+      <div class="empty-state">
+        <span class="empty-icon" aria-hidden="true">+</span>
+        <h2>No pets yet</h2>
+        <p>Add your first pet and start recording their health journey.</p>
+        <a class="primary-action" routerLink="/pets/new">Add your first pet</a>
+      </div>
     }
+  } @else {
+    <div class="pet-grid">
+      @for (pet of store.pets(); track pet.id) {
+        <app-pet-card
+          [pet]="pet"
+          (viewRequested)="openPet($event)"
+        />
+      }
+    </div>
   }
 </section>

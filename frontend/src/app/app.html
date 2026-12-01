@@ -1,10 +1,23 @@
-<header>
-  <h1>ForePets</h1>
-  <nav aria-label="Main navigation">
-    <a routerLink="/pets">Pets</a>
+<header class="site-header">
+  <a class="brand" routerLink="/pets" aria-label="ForePets home">
+    <span class="brand-mark" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </span>
+    <span>
+      <h1>ForePets</h1>
+      <small>Pet wellness</small>
+    </span>
+  </a>
+  <nav class="main-nav" aria-label="Main navigation">
+    <a routerLink="/pets" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">My pets</a>
+    @if (auth.isAuthenticated()) {
+      <button type="button" class="logout" (click)="logout()">Log out</button>
+    } @else {
+      <a class="login-link" routerLink="/login">Log in</a>
+    }
   </nav>
 </header>
 
-<main>
+<main class="page-shell">
   <router-outlet />
 </main>

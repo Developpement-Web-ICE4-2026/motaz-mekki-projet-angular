@@ -1,46 +1,65 @@
-<section aria-labelledby="form-heading">
-  <h2 id="form-heading">{{ isEdit() ? 'Edit pet' : 'Add pet' }}</h2>
+<section class="form-page" aria-labelledby="form-heading">
+  <a class="back-link" [routerLink]="isEdit() ? ['/pets', rawPetId()] : ['/pets']"><span aria-hidden="true">←</span> Back</a>
+  <div class="form-heading">
+    <p class="eyebrow">{{ isEdit() ? 'Pet profile' : 'New companion' }}</p>
+    <h1 id="form-heading">{{ isEdit() ? 'Edit pet' : 'Add a pet' }}</h1>
+    <p>{{ isEdit() ? 'Keep your pet details up to date.' : 'Create a profile for a new family member.' }}</p>
+  </div>
   @if (isEdit() && !pet()) {
-    <p class="error" role="alert">The pet could not be found.</p>
-    <a routerLink="/pets">Back to pets</a>
+    <div class="error form-card" role="alert">The pet could not be found.</div>
   } @else {
-    <form [formGroup]="form" (ngSubmit)="save()" novalidate>
-      <label for="pet-name">Name</label>
-      <input id="pet-name" type="text" formControlName="name" required />
-      @if (form.controls.name.touched && form.controls.name.invalid) {
-        <p class="error">Enter a name.</p>
-      }
-
-      <label for="pet-species">Species</label>
-      <input id="pet-species" type="text" formControlName="species" required />
-      @if (form.controls.species.touched && form.controls.species.invalid) {
-        <p class="error">Enter a species.</p>
-      }
-
-      <label for="pet-breed">Breed</label>
-      <input id="pet-breed" type="text" formControlName="breed" />
-
-      <label for="pet-birth-date">Birth date</label>
-      <input id="pet-birth-date" type="date" formControlName="birth_date" />
-      @if (form.controls.birth_date.touched && form.controls.birth_date.hasError('futureDate')) {
-        <p class="error">Birth date cannot be in the future.</p>
-      }
-      @if (form.controls.birth_date.touched && form.controls.birth_date.hasError('invalidDate')) {
-        <p class="error">Enter a valid date.</p>
-      }
-
-      <label for="pet-weight">Weight (kg)</label>
-      <input id="pet-weight" type="number" min="0.001" step="any" formControlName="weight_kg" />
-      @if (form.controls.weight_kg.touched && form.controls.weight_kg.hasError('min')) {
-        <p class="error">Weight must be greater than zero.</p>
-      }
-
+    <form class="form-card" [formGroup]="form" (ngSubmit)="save()" novalidate>
+      <div class="form-section">
+        <h2>Basic details</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="pet-name">Name <span>*</span></label>
+            <input id="pet-name" type="text" formControlName="name" placeholder="For example, Milo" required />
+            @if (form.controls.name.touched && form.controls.name.invalid) {
+              <p class="error">Enter a name.</p>
+            }
+          </div>
+          <div class="field">
+            <label for="pet-species">Species <span>*</span></label>
+            <input id="pet-species" type="text" formControlName="species" placeholder="For example, Cat" required />
+            @if (form.controls.species.touched && form.controls.species.invalid) {
+              <p class="error">Enter a species.</p>
+            }
+          </div>
+          <div class="field field-full">
+            <label for="pet-breed">Breed <small>Optional</small></label>
+            <input id="pet-breed" type="text" formControlName="breed" placeholder="For example, British Shorthair" />
+          </div>
+        </div>
+      </div>
+      <div class="form-section">
+        <h2>Wellness details</h2>
+        <div class="field-grid">
+          <div class="field">
+            <label for="pet-birth-date">Birth date <small>Optional</small></label>
+            <input id="pet-birth-date" type="date" formControlName="birth_date" />
+            @if (form.controls.birth_date.touched && form.controls.birth_date.hasError('futureDate')) {
+              <p class="error">Birth date cannot be in the future.</p>
+            }
+            @if (form.controls.birth_date.touched && form.controls.birth_date.hasError('invalidDate')) {
+              <p class="error">Enter a valid date.</p>
+            }
+          </div>
+          <div class="field">
+            <label for="pet-weight">Weight <small>kg</small></label>
+            <input id="pet-weight" type="number" min="0.001" step="any" formControlName="weight_kg" placeholder="0.0" />
+            @if (form.controls.weight_kg.touched && form.controls.weight_kg.hasError('min')) {
+              <p class="error">Weight must be greater than zero.</p>
+            }
+          </div>
+        </div>
+      </div>
       @if (errorMessage(); as message) {
-        <p class="error" role="alert">{{ message }}</p>
+        <p class="error form-error" role="alert">{{ message }}</p>
       }
       <div class="actions">
-        <a [routerLink]="isEdit() ? ['/pets', rawPetId()] : ['/pets']">Cancel</a>
-        <button type="submit">{{ isEdit() ? 'Save changes' : 'Create pet' }}</button>
+        <a class="secondary-action" [routerLink]="isEdit() ? ['/pets', rawPetId()] : ['/pets']">Cancel</a>
+        <button class="submit-action" type="submit">{{ isEdit() ? 'Save changes' : 'Create pet' }}</button>
       </div>
     </form>
   }

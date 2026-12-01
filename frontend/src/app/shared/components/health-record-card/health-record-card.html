@@ -1,10 +1,19 @@
 <article class="card">
-  <div>
-    <h3>{{ record.type }}</h3>
-    <time [attr.datetime]="record.record_date">{{ record.record_date }}</time>
-    @if (record.notes) {
-      <p>{{ record.notes }}</p>
-    }
+  <button class="record-main" type="button" (click)="viewRequested.emit(record.id)">
+    <span class="record-icon" aria-hidden="true">{{ record.type.charAt(0).toUpperCase() }}</span>
+    <span class="record-content">
+      <span class="record-title">
+        <h3>{{ record.type }}</h3>
+        <span class="arrow" aria-hidden="true">→</span>
+      </span>
+      <time [attr.datetime]="record.record_date">{{ record.record_date }}</time>
+      @if (record.notes) {
+        <p>{{ record.notes }}</p>
+      }
+    </span>
+  </button>
+  <div class="actions record-actions">
+    <button type="button" (click)="editRequested.emit(record.id)">Edit</button>
+    <button type="button" class="danger" (click)="deleteRequested.emit(record.id)">Delete</button>
   </div>
-  <button type="button" (click)="editRequested.emit(record.id)">Edit record</button>
 </article>

@@ -34,6 +34,11 @@ export class HealthRecordListPage {
     void this.router.navigate(['/pets', petId, 'records', recordId, 'edit']);
   }
 
+  viewRecord(recordId: number): void {
+    const petId = this.requirePetId();
+    void this.router.navigate(['/pets', petId, 'records', recordId]);
+  }
+
   deleteRecord(recordId: number): void {
     this.store.delete(this.requirePetId(), recordId).subscribe({
       error: () => this.store.errorMessage.set('Unable to delete the health record. Please try again.'),

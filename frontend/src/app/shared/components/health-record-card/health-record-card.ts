@@ -10,4 +10,6 @@ import { HealthRecord } from '../../models/health-record.model';
 export class HealthRecordCardComponent {
   @Input({ required: true }) record!: HealthRecord;
   @Output() editRequested = new EventEmitter<number>();
+  @Output() viewRequested = new EventEmitter<number>();
+  @Output() deleteRequested = new EventEmitter<number>();
 }

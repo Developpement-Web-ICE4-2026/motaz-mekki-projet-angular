@@ -1,13 +1,26 @@
 <article class="card">
-  <div>
-    <h2>{{ pet.name }}</h2>
-    <p>
-      {{ pet.species }}
-      @if (pet.breed) {
-        <span> · {{ pet.breed }}</span>
-      }
-    </p>
-    <p>{{ pet.weight_kg | petWeight }}</p>
+  <button class="card-link" type="button" (click)="viewRequested.emit(pet.id)" [attr.aria-label]="'View ' + pet.name">
+    <div class="pet-avatar" aria-hidden="true">{{ pet.name.charAt(0).toUpperCase() }}</div>
+    <div class="pet-info">
+      <div class="name-row">
+        <h2>{{ pet.name }}</h2>
+        <span class="arrow" aria-hidden="true">→</span>
+      </div>
+      <p class="species">
+        {{ pet.species }}
+        @if (pet.breed) {
+          <span> · {{ pet.breed }}</span>
+        }
+      </p>
+      <div class="meta">
+        <span>{{ pet.weight_kg | petWeight }}</span>
+        @if (pet.birth_date) {
+          <span>Born {{ pet.birth_date }}</span>
+        }
+      </div>
+    </div>
+  </button>
+  <div class="card-accent" aria-hidden="true">
+    <span></span><span></span><span></span>
   </div>
-  <button type="button" (click)="viewRequested.emit(pet.id)">View details</button>
 </article>
