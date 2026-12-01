@@ -57,6 +57,63 @@ describe('HealthRecordListPage', () => {
     expect(harness.routeNativeElement?.textContent).not.toContain('For Rex');
   });
 
+  it('filters records by type and inclusive date range, and clears the filters', async () => {
+    const harness = await RouterTestingHarness.create('/pets/7/records');
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/pets/7/health-records').flush([
+      {
+        id: 101,
+        pet_id: 7,
+        type: 'checkup',
+        record_date: '2026-12-01',
+        notes: 'First checkup',
+      },
+      {
+        id: 102,
+        pet_id: 7,
+        type: 'vaccine',
+        record_date: '2026-12-02',
+        notes: 'Vaccine visit',
+      },
+      {
+        id: 103,
+        pet_id: 7,
+        type: 'checkup',
+        record_date: '2026-12-03',
+        notes: 'Follow-up checkup',
+      },
+    ]);
+    await harness.fixture.whenStable();
+
+    const page = harness.routeNativeElement!;
+    const type = page.querySelector<HTMLSelectElement>('#record-type-filter')!;
+    type.value = 'checkup';
+    type.dispatchEvent(new Event('change'));
+    const fromDate = page.querySelector<HTMLInputElement>('#record-from-date')!;
+    fromDate.value = '2026-12-01';
+    fromDate.dispatchEvent(new Event('change'));
+    const toDate = page.querySelector<HTMLInputElement>('#record-to-date')!;
+    toDate.value = '2026-12-03';
+    toDate.dispatchEvent(new Event('change'));
+    harness.fixture.detectChanges();
+
+    expect(page.textContent).toContain('First checkup');
+    expect(page.textContent).toContain('Follow-up checkup');
+    expect(page.textContent).not.toContain('Vaccine visit');
+
+    fromDate.value = '2026-12-02';
+    fromDate.dispatchEvent(new Event('change'));
+    toDate.value = '2026-12-02';
+    toDate.dispatchEvent(new Event('change'));
+    harness.fixture.detectChanges();
+    expect(page.textContent).toContain('No health records found');
+
+    page.querySelector<HTMLButtonElement>('.no-results .clear-filters')!.click();
+    harness.fixture.detectChanges();
+    expect(page.textContent).toContain('Vaccine visit');
+    expect(page.textContent).not.toContain('No health records found');
+  });
+
   it('creates, edits, and deletes a record through the routed views', async () => {
     const harness = await RouterTestingHarness.create('/pets/7/records/new');
     const form = harness.routeNativeElement!;

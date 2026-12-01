@@ -19,16 +19,48 @@
   }
   @if (petId(); as id) {
     @if (records().length) {
-      <div class="record-grid">
-        @for (record of records(); track record.id) {
-          <app-health-record-card
-            [record]="record"
-            (editRequested)="editRecord($event)"
-            (viewRequested)="viewRecord($event)"
-            (deleteRequested)="deleteRecord($event)"
-          />
+      <div class="record-filters" aria-label="Filter health records">
+        <label class="filter-field" for="record-type-filter">
+          <span>Type</span>
+          <select id="record-type-filter" [value]="typeFilter()" (change)="onTypeChange($event)">
+            <option value="">All types</option>
+            <option value="checkup">Checkup</option>
+            <option value="vaccine">Vaccine</option>
+            <option value="weight">Weight</option>
+            <option value="note">Note</option>
+          </select>
+        </label>
+        <label class="filter-field" for="record-from-date">
+          <span>From date</span>
+          <input id="record-from-date" type="date" [value]="fromDate()" (change)="onFromDateChange($event)" />
+        </label>
+        <label class="filter-field" for="record-to-date">
+          <span>To date</span>
+          <input id="record-to-date" type="date" [value]="toDate()" (change)="onToDateChange($event)" />
+        </label>
+        @if (typeFilter() || fromDate() || toDate()) {
+          <button class="clear-filters" type="button" (click)="clearFilters()">Clear filters</button>
         }
       </div>
+
+      @if (filteredRecords().length) {
+        <div class="record-grid">
+          @for (record of filteredRecords(); track record.id) {
+            <app-health-record-card
+              [record]="record"
+              (editRequested)="editRecord($event)"
+              (viewRequested)="viewRecord($event)"
+              (deleteRequested)="deleteRecord($event)"
+            />
+          }
+        </div>
+      } @else {
+        <div class="empty-state no-results" role="status">
+          <h2>No health records found</h2>
+          <p>Try a different type or date range.</p>
+          <button class="clear-filters" type="button" (click)="clearFilters()">Clear filters</button>
+        </div>
+      }
     } @else {
       <div class="empty-state">
         <span class="empty-icon" aria-hidden="true">+</span>

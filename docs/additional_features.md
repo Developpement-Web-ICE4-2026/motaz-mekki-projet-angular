@@ -16,9 +16,9 @@ ForePets already supports accounts, pet management, and health records. The foll
 
 Add a search field to the pet list with optional species or breed filters. The current pet list is already loaded in the frontend, so filtering can initially be done there without changing the API or database.
 
-### 2. Filter health records
+### 2. Filter health records (Implemented)
 
-Add filters to a pet's health journal for record type (checkup, vaccine, weight, or note) and date. This can operate on the records already loaded for that pet.
+The health journal filters the records already loaded for the current pet by record type and an inclusive date range.
 
 ### 3. Printable pet health summary
 
