@@ -8,7 +8,7 @@ ForePets already supports accounts, pet management, and health records. The foll
 | Filter health records | Low | Find a record by type or date in a pet's health journal. |
 | Printable pet health summary (Implemented) | Low | Bring a pet's details and health history to a veterinary visit. |
 | Upcoming care reminders (Implemented) | Medium | Help owners remember vaccine boosters and checkups. |
-| Weight history and trend | Medium | Make it easier to follow a pet's weight over time. |
+| Weight history and trend (Implemented) | Medium | Make it easier to follow a pet's weight over time. |
 
 ## Suggested Features
 
@@ -28,9 +28,9 @@ The pet profile links to a print-friendly summary containing the pet's details a
 
 Owners can add vaccine booster or checkup reminders with a due date and optional notes from the pet profile. The profile lists upcoming, due-today, and overdue reminders; reminders can be removed after they are no longer needed. Reminders use a separate API resource and database table because health records describe events that have already happened.
 
-### 5. Weight history and trend
+### 5. Weight history and trend (Implemented)
 
-Show recorded weight measurements over time, initially as a simple dated list and optionally as a chart. The current pet profile stores only the latest weight, and health records have no structured measurement field. A reliable history therefore needs a numeric weight value on weight records before charting.
+Weight health records store a positive numeric measurement in kilograms. The pet profile shows those measurements by date and the change since the preceding recorded measurement; older records without a structured value remain available in the health journal but are omitted from this history.
 
 ## Recommended Order
 

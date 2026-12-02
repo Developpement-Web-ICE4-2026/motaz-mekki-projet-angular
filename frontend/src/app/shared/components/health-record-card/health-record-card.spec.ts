@@ -13,6 +13,7 @@ class HealthRecordCardHost {
     pet_id: 7,
     type: 'checkup',
     record_date: '2026-12-01',
+    weight_kg: null,
     notes: 'Annual examination',
   };
   editedRecordId: number | null = null;

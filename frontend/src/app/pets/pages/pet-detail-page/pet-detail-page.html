@@ -33,6 +33,42 @@
           <a [routerLink]="['/pets', id, 'records']" aria-label="View health records">→</a>
         </article>
       </div>
+      <section class="reminders" aria-labelledby="weight-history-heading">
+        <div class="reminders-heading">
+          <div>
+            <p class="eyebrow">Health tracking</p>
+            <h2 id="weight-history-heading">Weight history</h2>
+          </div>
+          <a class="edit-action" [routerLink]="['/pets', id, 'records', 'new']">Add measurement</a>
+        </div>
+        @if (recordStore.errorMessage(); as message) {
+          <p class="error-message" role="alert">{{ message }}</p>
+        } @else if (recordStore.loading() && !recordStore.forPet(selectedPet.id).length) {
+          <p class="reminder-empty" role="status">Loading weight history...</p>
+        } @else if (weightHistory().length) {
+          @if (weightTrend(); as trend) {
+            <p class="weight-trend">
+              Trend: {{ trend.changeKg > 0 ? '+' : '' }}{{ trend.changeKg | number:'1.0-2' }} kg since {{ trend.previousDate }}
+            </p>
+          } @else {
+            <p class="weight-trend">Record another measurement to see the trend.</p>
+          }
+          <ol class="reminder-list">
+            @for (measurement of weightHistory(); track measurement.id) {
+              <li class="reminder-item">
+                <div class="reminder-copy">
+                  <strong>{{ measurement.weight_kg | petWeight }}</strong>
+                </div>
+                <div class="reminder-date">
+                  <time [attr.datetime]="measurement.record_date">{{ measurement.record_date }}</time>
+                </div>
+              </li>
+            }
+          </ol>
+        } @else {
+          <p class="reminder-empty">No weight measurements recorded yet.</p>
+        }
+      </section>
       <section class="reminders" aria-labelledby="reminders-heading">
         <div class="reminders-heading">
           <div>

@@ -36,6 +36,7 @@ db.exec(`
     record_date TEXT NOT NULL CHECK (
       record_date GLOB '[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]'
     ),
+    weight_kg REAL CHECK (weight_kg IS NULL OR weight_kg > 0),
     notes TEXT
   );
 
@@ -58,6 +59,11 @@ db.exec(`
   CREATE INDEX IF NOT EXISTS idx_care_reminders_pet_due_date
     ON care_reminders(pet_id, due_date);
 `);
+
+const healthRecordColumns = db.prepare('PRAGMA table_info(health_records)').all() as Array<{ name: string }>;
+if (!healthRecordColumns.some(({ name }) => name === 'weight_kg')) {
+  db.exec('ALTER TABLE health_records ADD COLUMN weight_kg REAL CHECK (weight_kg IS NULL OR weight_kg > 0)');
+}
 
 const petColumns = db.prepare('PRAGMA table_info(pets)').all() as Array<{ name: string }>;
 if (!petColumns.some(({ name }) => name === 'user_id')) {

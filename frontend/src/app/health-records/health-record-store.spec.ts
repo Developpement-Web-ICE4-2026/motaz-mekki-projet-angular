@@ -17,6 +17,7 @@ describe('HealthRecordStore', () => {
     store.create(7, {
       type: 'checkup',
       record_date: '2026-12-01',
+      weight_kg: null,
       notes: null,
     }).subscribe((saved) => record = saved);
     http.expectOne('/api/pets/7/health-records').flush({
@@ -31,6 +32,7 @@ describe('HealthRecordStore', () => {
     store.create(8, {
       type: 'vaccine',
       record_date: '2026-12-02',
+      weight_kg: null,
       notes: null,
     }).subscribe((saved) => secondRecord = saved);
     http.expectOne('/api/pets/8/health-records').flush({
@@ -44,6 +46,7 @@ describe('HealthRecordStore', () => {
     store.update(7, record.id, {
       type: 'note',
       record_date: '2026-12-03',
+      weight_kg: null,
       notes: 'Updated',
     }).subscribe();
     http.expectOne('/api/pets/7/health-records/101').flush({

@@ -39,6 +39,7 @@ export class HealthRecordFormPage {
       nonNullable: true,
       validators: [Validators.required],
     }),
+    weight_kg: new FormControl<number | null>(null, { validators: [Validators.min(0.001)] }),
     notes: new FormControl('', { nonNullable: true }),
   });
 
@@ -54,10 +55,22 @@ export class HealthRecordFormPage {
         this.form.reset({
           type: record.type,
           record_date: record.record_date,
+          weight_kg: record.weight_kg,
           notes: record.notes ?? '',
         });
+        this.updateWeightValidators();
       }
     });
+  }
+
+  updateWeightValidators(): void {
+    const control = this.form.controls.weight_kg;
+    if (this.form.controls.type.value === 'weight') {
+      control.setValidators([Validators.required, Validators.min(0.001)]);
+    } else {
+      control.clearValidators();
+    }
+    control.updateValueAndValidity({ emitEvent: false });
   }
 
   save(): void {
@@ -80,6 +93,7 @@ export class HealthRecordFormPage {
     const values = this.form.getRawValue();
     const draft: HealthRecordDraft = {
       ...values,
+      weight_kg: values.type === 'weight' ? values.weight_kg : null,
       notes: values.notes.trim() || null,
     };
     const recordId = parseId(this.rawRecordId());

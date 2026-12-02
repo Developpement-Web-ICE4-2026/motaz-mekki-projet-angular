@@ -22,8 +22,41 @@ describe('Pet routes', () => {
 
   it('reads the id and renders the selected pet for direct navigation', async () => {
     const harness = await RouterTestingHarness.create('/pets/42');
+    const http = TestBed.inject(HttpTestingController);
+
+    http.expectOne('/api/pets/42').flush({
+      id: 42,
+      name: 'Milo',
+      species: 'Cat',
+      breed: null,
+      birth_date: null,
+      weight_kg: 4.5,
+    });
+    http.expectOne('/api/pets/42/health-records').flush([
+      {
+        id: 8,
+        pet_id: 42,
+        type: 'weight',
+        record_date: '2026-11-01',
+        weight_kg: 4,
+        notes: null,
+      },
+      {
+        id: 9,
+        pet_id: 42,
+        type: 'weight',
+        record_date: '2026-12-01',
+        weight_kg: 4.5,
+        notes: null,
+      },
+    ]);
+    http.expectOne('/api/pets/42/care-reminders').flush([]);
+    await harness.fixture.whenStable();
 
     expect(harness.routeNativeElement?.textContent).toContain('Selected pet ID: 42');
+    expect(harness.routeNativeElement?.textContent).toContain('Weight history');
+    expect(harness.routeNativeElement?.textContent).toContain('+0.5 kg since 2026-11-01');
+    expect(harness.routeNativeElement?.textContent).toContain('4.5 kg');
   });
 
   it('loads the pet profile and health records for the printable summary', async () => {

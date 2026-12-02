@@ -7,6 +7,9 @@
         <span class="arrow" aria-hidden="true">→</span>
       </span>
       <time [attr.datetime]="record.record_date">{{ record.record_date }}</time>
+      @if (record.type === 'weight' && record.weight_kg !== null) {
+        <strong>{{ record.weight_kg | petWeight }}</strong>
+      }
       @if (record.notes) {
         <p>{{ record.notes }}</p>
       }

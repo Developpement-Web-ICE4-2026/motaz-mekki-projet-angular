@@ -1,4 +1,5 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, RouterLink, RouterOutlet } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -7,17 +8,37 @@ import { PetStore } from '../../pet-store';
 import { PetWeightPipe } from '../../../shared/pipes/pet-weight.pipe';
 import { CareReminderType } from '../../../shared/models/care-reminder.model';
 import { CareReminderStore } from '../../care-reminder-store';
+import { HealthRecordStore } from '../../../health-records/health-record-store';
+import { HealthRecord } from '../../../shared/models/health-record.model';
 
 @Component({
   selector: 'app-pet-detail-page',
-  imports: [ReactiveFormsModule, RouterLink, RouterOutlet, PetWeightPipe],
+  imports: [DecimalPipe, ReactiveFormsModule, RouterLink, RouterOutlet, PetWeightPipe],
   standalone: true,
   styleUrl: './pet-detail-page.scss',
   templateUrl: './pet-detail-page.html',
 })
 export class PetDetailPage {
   private readonly store = inject(PetStore);
+  readonly recordStore = inject(HealthRecordStore);
   readonly reminderStore = inject(CareReminderStore);
+  readonly weightHistory = computed(() => {
+    const petId = Number(this.petId());
+    return this.recordStore.forPet(petId)
+      .filter((record): record is HealthRecord & { weight_kg: number } =>
+        record.type === 'weight' && record.weight_kg !== null,
+      )
+      .sort((a, b) => b.record_date.localeCompare(a.record_date) || b.id - a.id);
+  });
+  readonly weightTrend = computed(() => {
+    const [latest, previous] = this.weightHistory();
+    return latest && previous
+      ? {
+        changeKg: latest.weight_kg - previous.weight_kg,
+        previousDate: previous.record_date,
+      }
+      : null;
+  });
   readonly reminderForm = new FormGroup({
     type: new FormControl<CareReminderType>('vaccine', { nonNullable: true, validators: [Validators.required] }),
     due_date: new FormControl('', { nonNullable: true, validators: [Validators.required] }),
@@ -38,6 +59,7 @@ export class PetDetailPage {
       const id = Number(params.get('id'));
       if (Number.isInteger(id) && id > 0) {
         this.store.loadOne(id);
+        this.recordStore.loadForPet(id);
         this.reminderStore.loadForPet(id);
       }
     });

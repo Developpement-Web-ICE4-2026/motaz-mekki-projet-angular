@@ -20,6 +20,7 @@ describe('HealthRecordListPage', () => {
     store.create(7, {
       type: 'checkup',
       record_date: '2026-12-01',
+      weight_kg: null,
       notes: 'For Milo',
     }).subscribe();
     let http = TestBed.inject(HttpTestingController);
@@ -33,6 +34,7 @@ describe('HealthRecordListPage', () => {
     store.create(8, {
       type: 'vaccine',
       record_date: '2026-12-02',
+      weight_kg: null,
       notes: 'For Rex',
     }).subscribe();
     http.expectOne('/api/pets/8/health-records').flush({
@@ -118,21 +120,40 @@ describe('HealthRecordListPage', () => {
     const harness = await RouterTestingHarness.create('/pets/7/records/new');
     const form = harness.routeNativeElement!;
     const type = form.querySelector<HTMLSelectElement>('#record-type')!;
-    type.value = 'vaccine';
+    type.value = 'weight';
     type.dispatchEvent(new Event('change'));
+    harness.fixture.detectChanges();
     const date = form.querySelector<HTMLInputElement>('#record-date')!;
     date.value = '2026-12-01';
     date.dispatchEvent(new Event('input'));
+    const weight = form.querySelector<HTMLInputElement>('#record-weight')!;
+    expect(weight).not.toBeNull();
+    form.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
+    const http = TestBed.inject(HttpTestingController);
+    expect(http.match((request) =>
+      request.url === '/api/pets/7/health-records' && request.method === 'POST',
+    )).toHaveLength(0);
+    weight.value = '5.25';
+    weight.dispatchEvent(new Event('input'));
     const notes = form.querySelector<HTMLTextAreaElement>('#record-notes')!;
     notes.value = 'First visit';
     notes.dispatchEvent(new Event('input'));
     form.querySelector<HTMLButtonElement>('button[type="submit"]')!.click();
-    const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/pets/7/health-records').flush({
+    const createRequest = http.expectOne((request) =>
+      request.url === '/api/pets/7/health-records' && request.method === 'POST',
+    );
+    expect(createRequest.request.body).toEqual({
+      type: 'weight',
+      record_date: '2026-12-01',
+      weight_kg: 5.25,
+      notes: 'First visit',
+    });
+    createRequest.flush({
       id: 101,
       pet_id: 7,
-      type: 'vaccine',
+      type: 'weight',
       record_date: '2026-12-01',
+      weight_kg: 5.25,
       notes: 'First visit',
     });
     await harness.fixture.whenStable();
@@ -140,8 +161,9 @@ describe('HealthRecordListPage', () => {
     http.expectOne('/api/pets/7/health-records').flush([{
       id: 101,
       pet_id: 7,
-      type: 'vaccine',
+      type: 'weight',
       record_date: '2026-12-01',
+      weight_kg: 5.25,
       notes: 'First visit',
     }]);
     await harness.fixture.whenStable();
@@ -157,8 +179,9 @@ describe('HealthRecordListPage', () => {
     http.expectOne('/api/pets/7/health-records/101').flush({
       id: 101,
       pet_id: 7,
-      type: 'vaccine',
+      type: 'weight',
       record_date: '2026-12-01',
+      weight_kg: 5.25,
       notes: 'Updated visit',
     });
     http.expectOne('/api/pets/7').flush({

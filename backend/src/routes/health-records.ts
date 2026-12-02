@@ -80,8 +80,8 @@ healthRecordsRouter.post('/', asyncHandler((req, res) => {
   const petId = petIdFrom(req.params.petId, user.id);
   const record = validateHealthRecord(req.body);
   const result = db.prepare(
-    'INSERT INTO health_records (pet_id, type, record_date, notes) VALUES (?, ?, ?, ?)',
-  ).run(petId, record.type, record.record_date, record.notes);
+    'INSERT INTO health_records (pet_id, type, record_date, weight_kg, notes) VALUES (?, ?, ?, ?, ?)',
+  ).run(petId, record.type, record.record_date, record.weight_kg, record.notes);
   res.status(201).json(db.prepare('SELECT * FROM health_records WHERE id = ?').get(result.lastInsertRowid));
 }));
 
@@ -111,8 +111,8 @@ healthRecordsRouter.put('/:id', asyncHandler((req, res) => {
   const id = requireId(req.params.id);
   const record = validateHealthRecord(req.body);
   const result = db.prepare(
-    'UPDATE health_records SET type = ?, record_date = ?, notes = ? WHERE id = ? AND pet_id = ?',
-  ).run(record.type, record.record_date, record.notes, id, petId);
+    'UPDATE health_records SET type = ?, record_date = ?, weight_kg = ?, notes = ? WHERE id = ? AND pet_id = ?',
+  ).run(record.type, record.record_date, record.weight_kg, record.notes, id, petId);
   if (!result.changes) notFound(`Health record ${id} not found for pet ${petId}`);
   res.json(db.prepare('SELECT * FROM health_records WHERE id = ?').get(id));
 }));

@@ -18,6 +18,12 @@
           <dt>Record type</dt>
           <dd>{{ record.type }}</dd>
         </div>
+        @if (record.type === 'weight' && record.weight_kg !== null) {
+          <div>
+            <dt>Weight</dt>
+            <dd>{{ record.weight_kg }} kg</dd>
+          </div>
+        }
       </dl>
       <div class="notes">
         <p class="label">Notes</p>

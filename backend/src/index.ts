@@ -64,8 +64,10 @@ const spec = swaggerJsdoc({
           properties: {
             type: { type: 'string', enum: ['checkup', 'vaccine', 'weight', 'note'] },
             record_date: { type: 'string', format: 'date', example: '2026-12-01' },
+            weight_kg: { type: 'number', exclusiveMinimum: 0, nullable: true, example: 28.5 },
             notes: { type: 'string', nullable: true, example: 'Annual examination' },
           },
+          description: 'weight_kg is required and must be positive when type is weight.',
         },
         CareReminderInput: {
           type: 'object',

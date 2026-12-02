@@ -16,7 +16,7 @@
           <div class="field-grid">
             <div class="field">
               <label for="record-type">Record type</label>
-              <select id="record-type" formControlName="type">
+              <select id="record-type" formControlName="type" (change)="updateWeightValidators()">
                 <option value="checkup">Checkup</option>
                 <option value="vaccine">Vaccine</option>
                 <option value="weight">Weight</option>
@@ -33,6 +33,17 @@
                 <p class="error">A date is required.</p>
               }
             </div>
+            @if (form.controls.type.value === 'weight') {
+              <div class="field">
+                <label for="record-weight">Weight <small>kg</small> <span>*</span></label>
+                <input id="record-weight" type="number" min="0.001" step="any" formControlName="weight_kg" required />
+                @if (form.controls.weight_kg.touched && form.controls.weight_kg.hasError('required')) {
+                  <p class="error">A weight measurement is required.</p>
+                } @else if (form.controls.weight_kg.touched && form.controls.weight_kg.hasError('min')) {
+                  <p class="error">Weight must be greater than zero.</p>
+                }
+              </div>
+            }
             <div class="field field-full">
               <label for="record-notes">Notes <small>Optional</small></label>
               <textarea id="record-notes" rows="5" formControlName="notes" placeholder="Add observations or next steps..."></textarea>

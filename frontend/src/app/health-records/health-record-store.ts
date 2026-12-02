@@ -23,8 +23,15 @@ export class HealthRecordStore {
   readonly loading = signal(false);
   readonly errorMessage = signal<string | null>(null);
   private readonly service = inject(HealthRecordService);
+  private readonly loadedPetIds = new Set<number>();
+  private readonly loadingPetIds = new Set<number>();
 
   loadForPet(petId: number): void {
+    if (this.loadedPetIds.has(petId) || this.loadingPetIds.has(petId)) {
+      return;
+    }
+
+    this.loadingPetIds.add(petId);
     this.loading.set(true);
     this.errorMessage.set(null);
     this.service.list(petId).subscribe({
@@ -32,9 +39,17 @@ export class HealthRecordStore {
         this.recordList.update((current) =>
           [...current.filter((record) => record.pet_id !== petId), ...records],
         );
+        this.loadedPetIds.add(petId);
       },
-      error: () => this.errorMessage.set('Unable to load health records. Please try again.'),
-      complete: () => this.loading.set(false),
+      error: () => {
+        this.loadingPetIds.delete(petId);
+        this.loading.set(false);
+        this.errorMessage.set('Unable to load health records. Please try again.');
+      },
+      complete: () => {
+        this.loadingPetIds.delete(petId);
+        this.loading.set(false);
+      },
     });
   }
 

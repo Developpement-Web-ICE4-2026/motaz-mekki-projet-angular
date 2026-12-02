@@ -54,6 +54,19 @@ export const validateHealthRecord = (body: unknown) => {
   if (!['checkup', 'vaccine', 'weight', 'note'].includes(value.type as string)) {
     throw new HttpError(400, 'VALIDATION_ERROR', 'type must be checkup, vaccine, weight or note');
   }
+  if (
+    value.type === 'weight' &&
+    (typeof value.weight_kg !== 'number' || !Number.isFinite(value.weight_kg) || value.weight_kg <= 0)
+  ) {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'weight_kg must be a positive number for weight records');
+  }
+  if (
+    value.weight_kg !== undefined &&
+    value.weight_kg !== null &&
+    (typeof value.weight_kg !== 'number' || !Number.isFinite(value.weight_kg) || value.weight_kg <= 0)
+  ) {
+    throw new HttpError(400, 'VALIDATION_ERROR', 'weight_kg must be a positive number');
+  }
   if (!isDate(value.record_date)) {
     throw new HttpError(400, 'VALIDATION_ERROR', 'record_date must be a valid YYYY-MM-DD date');
   }
@@ -63,6 +76,7 @@ export const validateHealthRecord = (body: unknown) => {
   return {
     type: value.type as 'checkup' | 'vaccine' | 'weight' | 'note',
     record_date: value.record_date,
+    weight_kg: value.type === 'weight' ? value.weight_kg as number : null,
     notes: value.notes === null ? null : (value.notes as string | undefined)?.trim() ?? null,
   };
 };
