@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ForePets – Présentation du projet</title>
+<style>
+:root{--ink:#18312a;--mut:#687970;--g:#1f6b4f;--gd:#15563f;--gs:#edf5ef;--ln:#dde5df;--am:#e9a23b;--co:#d9694f;--sk:#5ea3b8}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;color:var(--ink);font:30px/1.4 Inter,'Segoe UI',system-ui,sans-serif;background:radial-gradient(circle at 88% 6%,#d9eadd,transparent 42%),radial-gradient(circle at 8% 96%,#f7e2c4,transparent 40%),#f7f8f2}
+canvas{position:fixed;inset:0}
+#scene{position:fixed;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0}
+.s{position:absolute;inset:0;padding:92px 128px 120px;visibility:hidden;display:flex;flex-direction:column;gap:24px}
+.s.on{visibility:visible}
+h1,h2{font-family:Fraunces,'Iowan Old Style','Palatino Linotype',Georgia,serif;font-weight:600;margin:0;letter-spacing:-1px}
+h1{font-size:190px;line-height:1;color:var(--gd)}h2{font-size:68px;color:var(--gd);line-height:1.05}
+h3{margin:0 0 8px;font-size:33px;line-height:1.2;color:var(--g)}
+p{margin:0}.k{font:700 23px Inter,sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--am)}
+.d{color:var(--mut)}.g{color:var(--g)}.co{color:var(--co)}.am{color:var(--am)}.sm{font-size:25px}
+.row{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:26px;align-items:stretch}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:26px}.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.c{background:rgba(255,255,255,.82);border:2px solid var(--ln);border-radius:28px;padding:26px 32px;box-shadow:0 12px 32px rgba(24,49,42,.09)}
+.m{font:25px/1.55 'Cascadia Mono',Consolas,monospace}
+.code{background:#14281f;color:#dff3e6;border-radius:24px;padding:24px 32px;white-space:pre;font:24px/1.5 'Cascadia Mono',Consolas,monospace}
+.code b{color:var(--am)}.code i{color:#8fd1b0;font-style:normal}
+.pill{display:inline-block;padding:2px 16px;border-radius:99px;background:var(--gs);color:var(--g);font-weight:700;font-size:24px;margin:2px 6px 2px 0}
+.mt{display:inline-block;min-width:104px;text-align:center;border-radius:10px;color:#fff;font:700 21px 'Cascadia Mono',Consolas,monospace;padding:1px 0;margin-right:14px}
+.GET{background:#1f6b4f}.POST{background:#d99a2b}.PUT{background:#5ea3b8}.DELETE{background:#d9694f}
+.ar{align-self:center;font-size:60px;color:var(--am);text-align:center}
+.cas i{display:inline-block;font-style:normal;margin:6px 8px 0 0;padding:2px 16px;border-radius:14px;background:var(--gs);border:2px solid var(--g);transition:all .8s}
+.s:not([data-e="0"]) .cas i{opacity:.15;text-decoration:line-through;border-color:var(--co);transform:translateY(14px)}
+.f{opacity:0}
+.s.on .f{transition:opacity .6s,filter .6s,translate .7s cubic-bezier(.2,.8,.2,1);filter:blur(14px);translate:0 24px}
+.s.on .f.vu{opacity:1;filter:none;translate:0 0}
+#fil{position:absolute;left:128px;right:128px;top:1030px;height:4px;border-radius:4px;background:rgba(31,107,79,.15)}
+#fil i{position:absolute;inset:0;border-radius:4px;background:linear-gradient(90deg,var(--g),var(--am));transform-origin:0 0;transform:scaleX(0);transition:transform 1.4s cubic-bezier(.6,0,.2,1)}
+#fil b{position:absolute;top:-30px;left:0;font-size:34px;transition:left 1.4s cubic-bezier(.6,0,.2,1)}
+#ring{position:fixed;left:50%;top:50%;width:60vmax;height:60vmax;margin:-30vmax;border-radius:50%;border:3px solid rgba(31,107,79,.35);background:radial-gradient(rgba(233,162,59,.12),transparent 65%);transform:scale(0);opacity:0;pointer-events:none}
+#cover{justify-content:center}
+body{cursor:none}body.mv{cursor:default}
+</style></head><body>
+<canvas id="gl"></canvas><div id="ring"></div>
+<div id="scene">
+
+<section class="s" id="cover"><div class="k">Projet individuel · Développement Web · Angular</div>
+<h1 data-k="t">ForePets</h1>
+<p style="font-size:46px;font-family:Georgia,serif;font-style:italic" class="g">Suivre le bien-être de ses animaux de compagnie</p>
+<p class="d" style="margin-top:30px">Angular · Express / TypeScript · SQLite · Docker</p>
+<p><b class="g">Motaz Mekki</b></p></section>
+
+<section class="s" id="objet"><div class="k">Objet du projet</div><h2 data-k="t">Un carnet de santé pour chaque animal</h2>
+<p class="d" style="max-width:1100px">ForePets centralise les informations des animaux et leurs dossiers de santé pour consulter, créer, modifier et supprimer des données utiles.</p>
+<div class="row" style="margin-top:20px;max-width:1500px">
+<div class="c f"><h3>Propriétaire</h3><p class="sm">Persona principal : gère ses animaux, retrouve vite une information, enregistre un poids ou une visite, corrige une donnée obsolète.</p></div>
+<div class="c f"><h3>Vétérinaire / accompagnant</h3><p class="sm">Persona secondaire : consulte et met à jour les dossiers lors d’un suivi ; a besoin d’informations structurées et liées au bon animal.</p></div>
+<div class="c f"><h3>Un compte par propriétaire</h3><p class="sm">Mots de passe hachés ; animaux et dossiers accessibles uniquement par leur propriétaire. Pas de rôles avancés.</p></div></div></section>
+
+<section class="s" id="perim"><div class="k">Cahier des charges</div><h2 data-k="t">Périmètre fonctionnel</h2>
+<div class="row" style="max-width:1560px;margin-top:10px">
+<div class="c f"><h3>P0 · Obligatoire</h3><p class="sm"><b>Animaux</b> : liste, détail, ajout, modification, suppression<br><b>Dossiers de santé</b> : CRUD pour un animal<br><b>Données</b> : API REST JSON, SQLite, comptes isolés, cascade, Swagger</p></div>
+<div class="c f"><h3>P1 · Optionnel</h3><p class="sm">Indicateurs simples, comme l’évolution du poids<br><br>Filtre ou recherche sur la liste des animaux</p></div>
+<div class="c f"><h3>P2 · Confort</h3><p class="sm">Expérience responsive sur mobile<br><br>Confirmations avant une suppression</p></div></div>
+<p class="f d" style="margin-top:14px"><b class="g">12 user stories</b> (10 P0, 2 P1), chacune avec son critère d’acceptation.</p></section>
+
+<section class="s" id="ent"><div class="k">Modèle de données</div><h2 data-k="t">Entités et contraintes</h2>
+<div class="row" style="margin-top:6px">
+<div class="c"><h3>User</h3><div class="m sm">id<br>username <span class="d">unique, sans casse</span><br>password_hash <span class="d">salé</span></div></div>
+<div class="c"><h3>Pet</h3><div class="m sm">id<br>name* · species*<br>breed<br>birth_date <span class="d">YYYY-MM-DD</span><br>weight_kg <span class="d">&gt; 0</span></div></div>
+<div class="c"><h3>HealthRecord</h3><div class="m sm">id<br>pet_id* <span class="d">FK</span><br>type <span class="d">checkup | vaccine<br>weight | note</span><br>record_date* · notes</div></div></div>
+<p class="f" style="margin-top:12px"><b class="g">Compte 1 ─ 0..* Animal 1 ─ 0..* Dossier</b><br><span class="d">Supprimer un animal supprime en cascade ses dossiers de santé.</span></p></section>
+
+<section class="s" id="api"><div class="k">Accès aux données</div><h2 data-k="t">API REST en JSON sous /api</h2>
+<div class="g2" style="margin-top:6px"><div class="m sm" style="line-height:1.75">
+<div><span class="mt GET">GET</span>/pets · /pets/:id</div><div><span class="mt POST">POST</span>/pets <b class="g">201</b></div><div><span class="mt PUT">PUT</span>/pets/:id</div><div><span class="mt DELETE">DELETE</span>/pets/:id <b class="g">204</b></div>
+<div><span class="mt GET">GET</span>/pets/:petId/health-records[/:id]</div><div><span class="mt POST">POST</span>…/health-records <b class="g">201</b></div><div><span class="mt PUT">PUT</span>…/health-records/:id</div><div><span class="mt DELETE">DELETE</span>…/health-records/:id <b class="g">204</b></div></div>
+<div><div class="f"><span class="pill">200 lecture</span><span class="pill">201 création</span><span class="pill">204 suppression</span><span class="pill" style="background:#fbe9e5;color:var(--co)">400 validation</span><span class="pill" style="background:#fbe9e5;color:var(--co)">404 absent</span></div>
+<div class="code f" style="margin-top:22px">{ <i>"error"</i>: {
+    <i>"code"</i>: <b>"VALIDATION_ERROR"</b>,
+    <i>"message"</i>: <b>"name is required"</b>
+} }</div></div></div></section>
+
+<section class="s" id="sql"><div class="k">Persistance</div><h2 data-k="t">SQLite et suppression en cascade</h2>
+<div class="g2" style="margin-top:6px"><div class="code">CREATE TABLE health_records (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  pet_id INTEGER NOT NULL
+    REFERENCES pets(id) <b>ON DELETE CASCADE</b>,
+  type TEXT CHECK (type IN
+    ('checkup','vaccine','weight','note')),
+  record_date TEXT NOT NULL …
+);</div>
+<div><p class="sm"><span class="pill">foreign_keys = ON</span><span class="pill">index pet_id + record_date</span><span class="pill">volume api-data</span></p>
+<div class="c cas" style="margin-top:20px"><h3>Milo <span class="d sm">(animal)</span></h3><i>checkup</i><i>vaccine</i><i>weight</i></div>
+<p class="f m g" style="margin-top:18px">DELETE /pets/1 → 204<br><span class="d">tous ses dossiers disparaissent</span></p></div></div></section>
+
+<section class="s" id="auth"><div class="k">Accès aux données</div><h2 data-k="t">Comptes et isolation par propriétaire</h2>
+<div class="row" style="margin-top:6px">
+<div class="c f"><h3>1 · Compte</h3><p class="sm">POST /auth/register<br>POST /auth/login<br>GET /auth/me</p></div>
+<div class="c f"><h3>2 · Mot de passe</h3><p class="sm">Haché avec <b>scrypt</b> et un sel aléatoire. Jamais stocké en clair.</p></div>
+<div class="c f"><h3>3 · Jeton</h3><p class="sm">JWT signé HS256, valable 8 h, secret <span class="m">JWT_SECRET</span> en variable d’environnement.</p></div>
+<div class="c f"><h3>4 · Requêtes</h3><p class="sm"><span class="m">Authorization: Bearer …</span> exigé sur <span class="m">/api/pets</span>.</p></div></div>
+<div class="code f" style="margin-top:14px">SELECT * FROM pets WHERE id = ? AND <b>user_id = ?</b>   <i>-- chaque compte ne voit que ses animaux et dossiers</i></div></section>
+
+<section class="s" id="sw"><div class="k">Documentation</div><h2 data-k="t">Swagger / OpenAPI</h2>
+<div class="g2" style="margin-top:6px"><div class="code">/**
+ * <b>@openapi</b>
+ * /pets/{id}:
+ *   get:
+ *     summary: Get a pet
+ *     security: [{ BearerAuth: [] }]
+ *     responses:
+ *       200: { description: The pet }
+ *       404: { $ref: NotFound }
+ */</div>
+<div><p><span class="pill">/swagger</span><span class="pill">/api-docs</span></p>
+<p class="f sm" style="margin-top:18px"><b class="g">swagger-jsdoc</b> lit les blocs @openapi de chaque route : paramètres, corps de requête, codes de réponse.</p>
+<p class="f sm" style="margin-top:14px"><b class="g">swagger-ui-express</b> sert l’interface interactive. Schémas : PetInput, HealthRecordInput, CareReminderInput, Error ; sécurité BearerAuth (JWT).</p></div></div></section>
+
+<section class="s" id="ng"><div class="k">Frontend</div><h2 data-k="t">Angular moderne : composants, services, signals</h2>
+<div class="g2" style="margin-top:6px"><div class="code"><b>@Injectable</b>({ providedIn: 'root' })
+export class PetStore {
+  private readonly petList = <b>signal</b>&lt;Pet[]&gt;([]);
+  readonly pets = this.petList.asReadonly();
+  readonly selectedPet = <b>computed</b>(() => …);
+  private readonly service = <b>inject</b>(PetService);
+}</div>
+<div class="sm" style="line-height:1.5"><p class="f">✓ <b>Standalone</b>, pages chargées à la demande</p><p class="f">✓ Contrôle de flux <span class="m">@if</span> / <span class="m">@for</span></p><p class="f">✓ <b>Services + inject()</b> : HttpClient uniquement dans les services</p><p class="f">✓ État réactif par <b>Signals</b> (stores animaux, dossiers, rappels)</p><p class="f">✓ Composants réutilisables : <span class="m">app-pet-card</span> avec <span class="m">@Input pet</span> et <span class="m">@Output viewRequested</span></p></div></div></section>
+
+<section class="s" id="rt"><div class="k">Frontend</div><h2 data-k="t">Routes, formulaires réactifs et pipe</h2>
+<div class="row" style="margin-top:6px">
+<div class="c f"><h3>Routes à paramètres</h3><div class="m sm">/pets<br>/pets/new<br>/pets/:id<br>/pets/:id/edit<br>/pets/:id/records/:recordId<br>/pets/:id/records/new</div></div>
+<div class="c f"><h3>Formulaires réactifs</h3><p class="sm"><span class="m">nonWhitespaceValidator</span> : nom et espèce non vides<br><span class="m">notFutureDateValidator</span> : naissance pas dans le futur<br><span class="m">Validators.min(0.001)</span> : poids positif</p></div>
+<div class="c f"><h3>Pipe personnalisé</h3><p class="sm"><span class="m">petWeight</span><br>28.5 → <b class="g">« 28.5 kg »</b><br>null → <b class="g">« Weight not provided »</b></p></div></div></section>
+
+<section class="s" id="bonus"><div class="k">Au-delà du cahier des charges</div><h2 data-k="t">Sécurité côté client et fonctions ajoutées</h2>
+<div class="g3" style="margin-top:6px">
+<div class="c f"><h3>Garde fonctionnelle</h3><p class="sm"><span class="m">authGuard</span> redirige vers /login avec <span class="m">returnUrl</span>.</p></div>
+<div class="c f"><h3>Intercepteur HTTP</h3><p class="sm">Ajoute le Bearer, normalise les erreurs, déconnecte sur 401.</p></div>
+<div class="c f"><h3>Recherche et filtres</h3><p class="sm">Animaux : nom, espèce, race. Dossiers : type et période.</p></div>
+<div class="c f"><h3>Historique du poids</h3><p class="sm">Mesures par date et variation depuis la précédente.</p></div>
+<div class="c f"><h3>Rappels de soins</h3><p class="sm">Vaccin ou contrôle : à venir, aujourd’hui, en retard.</p></div>
+<div class="c f"><h3>Résumé imprimable</h3><p class="sm">Page /pets/:id/summary et impression du navigateur.</p></div></div></section>
+
+<section class="s" id="test"><div class="k">Qualité</div><h2 data-k="t">Tests unitaires ciblés</h2>
+<div class="row" style="margin-top:6px">
+<div class="c f"><h3>Services / stores</h3><p class="sm">PetStore et ses opérations CRUD, HealthRecordStore, CareReminderStore, AuthService.</p></div>
+<div class="c f"><h3>Composants</h3><p class="sm">PetCardComponent affiche l’animal et émet son id vers le parent ; pages liste et détail.</p></div>
+<div class="c f"><h3>Logique transverse</h3><p class="sm">Pipe petWeight, validateurs, authGuard, intercepteur HTTP.</p></div></div>
+<p class="f" style="margin-top:14px"><b class="g" style="font-size:64px;font-family:Georgia,serif">15</b> fichiers de tests · Vitest + jsdom · <span class="m">cd frontend &amp;&amp; npm test</span><br><span class="d sm">Backend : vérifié par la compilation TypeScript (npm run build).</span></p></section>
+
+<section class="s" id="dk"><div class="k">Livrables</div><h2 data-k="t">Docker et Docker Compose</h2>
+<div class="row" style="grid-auto-columns:1fr auto 1fr auto 1fr;margin-top:10px">
+<div class="c"><h3>web</h3><p class="sm">Nginx + Angular<br><span class="m">:4200 → 80</span></p></div><b class="ar">→</b>
+<div class="c"><h3>api</h3><p class="sm">Express / TypeScript<br><span class="m">:5000 · /api/health</span></p></div><b class="ar">→</b>
+<div class="c"><h3>api-data</h3><p class="sm">Volume Docker<br><span class="m">SQLite persistante</span></p></div></div>
+<p class="f sm" style="margin-top:14px"><span class="pill">builds multi-étapes</span><span class="pill">utilisateur non root</span><span class="pill">healthcheck</span><span class="pill">web attend api « healthy »</span></p>
+<p class="f sm d">Nginx proxifie <span class="m">/api/</span> vers le service API ; la configuration vit dans <span class="m">.env.example</span>.</p></section>
+
+<section class="s" id="fin"><div class="k">README</div><h2 data-k="t">Prérequis, commandes et URL</h2>
+<div class="g2" style="margin-top:6px"><div class="code"><i>$</i> cp .env.example .env   <i># JWT_SECRET = openssl rand -hex 32</i>
+<i>$</i> <b>docker compose up --build</b>
+<i>$</i> docker compose down
+
+<i># en local</i>
+<i>$</i> cd backend  &amp;&amp; npm install &amp;&amp; npm run dev
+<i>$</i> cd frontend &amp;&amp; npm install &amp;&amp; npm start</div>
+<div class="sm"><p><span class="pill">Docker Compose</span><span class="pill">Node.js 24</span><span class="pill">npm 11</span></p>
+<div class="m sm f" style="margin-top:14px;line-height:1.8"><b class="g">localhost:4200</b> application<br><b class="g">localhost:5000/api</b> API REST<br><b class="g">localhost:5000/swagger</b> Swagger UI<br><b class="g">localhost:5000/api-docs</b> OpenAPI</div></div></div>
+<p class="f" style="margin-top:8px;font:italic 64px Georgia,serif" class="g"><span class="g">Merci. Des questions ?</span></p></section>
+
+<div id="fil"><i></i><b>🐾</b></div>
+</div>
+<script>
+'use strict';
+const S=[...document.querySelectorAll('.s')],sc=document.getElementById('scene'),cv=document.getElementById('gl'),cx=cv.getContext('2d'),ring=document.getElementById('ring');
+S.forEach(s=>{s.dataset.e=0;s.querySelectorAll('.f').forEach((e,i)=>e.dataset.f=i+1)});
+/* ---- formes de particules : une par diapo ---- */
+const SH=[
+ c=>{[[0,50,115,85],[-105,-30,38,55],[-40,-90,38,55],[40,-90,38,55],[105,-30,38,55]].forEach(([x,y,a,b])=>{c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()})},
+ c=>{c.beginPath();c.moveTo(0,170);c.bezierCurveTo(-290,-40,-140,-230,0,-95);c.bezierCurveTo(140,-230,290,-40,0,170);c.fill()},
+ c=>{[-150,-20,110].forEach((y,i)=>c.fillRect(-190,y,380-i*70,80))},
+ c=>{c.lineWidth=24;c.strokeRect(-280,-160,230,320);c.strokeRect(50,-160,230,320);c.beginPath();c.moveTo(-50,0);c.lineTo(50,0);c.stroke()},
+ c=>{c.font='bold 430px monospace';c.textAlign='center';c.textBaseline='middle';c.fillText('{ }',0,0)},
+ c=>{c.lineWidth=24;[-140,0,140].forEach(y=>{c.beginPath();c.ellipse(0,y,190,55,0,0,7);c.stroke()});c.beginPath();c.moveTo(-190,-140);c.lineTo(-190,140);c.moveTo(190,-140);c.lineTo(190,140);c.stroke()},
+ c=>{c.beginPath();c.moveTo(0,-200);c.lineTo(175,-130);c.lineTo(175,30);c.quadraticCurveTo(175,150,0,210);c.quadraticCurveTo(-175,150,-175,30);c.lineTo(-175,-130);c.fill()},
+ c=>{c.lineWidth=24;c.strokeRect(-170,-210,340,420);c.beginPath();[-110,-30,50,130].forEach(y=>{c.moveTo(-100,y);c.lineTo(100,y)});c.stroke()},
+ c=>{c.lineWidth=26;c.lineJoin='round';c.beginPath();c.moveTo(0,-210);c.lineTo(190,160);c.lineTo(-190,160);c.closePath();c.stroke();c.beginPath();c.moveTo(-90,60);c.lineTo(90,60);c.stroke()},
+ c=>{c.lineWidth=20;const n=[[0,-170],[-170,0],[0,0],[170,0],[-170,160],[170,160]];c.beginPath();[[0,2],[1,2],[2,3],[1,4],[3,5]].forEach(([a,b])=>{c.moveTo(...n[a]);c.lineTo(...n[b])});c.stroke();n.forEach(p=>{c.beginPath();c.arc(...p,34,0,7);c.fill()})},
+ c=>{c.fillRect(-40,-190,80,380);c.fillRect(-190,-40,380,80)},
+ c=>{c.lineWidth=46;c.lineCap='round';c.lineJoin='round';c.beginPath();c.moveTo(-180,10);c.lineTo(-50,140);c.lineTo(190,-130);c.stroke()},
+ c=>{c.lineWidth=22;[[-220,-130],[10,-130],[-220,40],[10,40]].forEach(([x,y])=>c.strokeRect(x,y,210,140))},
+ c=>SH[0](c)];
+const POS=[[1440,540,1.15],[1440,520,1],[1470,540,1],[1500,540,.9],[1500,540,1],[1480,540,.95],[1480,540,1],[1490,520,1],[1500,540,.9],[1500,540,.95],[1500,540,.9],[1500,540,1],[1490,540,.95],[1480,520,.9]];
+const ELAN=['pluie','souffle','implose','souffle','explose','pluie','implose','souffle','vortex','explose','implose','souffle','vortex','explose'];
+const N=2000,PAL=['rgba(31,107,79,.55)','rgba(110,180,150,.55)','rgba(233,162,59,.6)','rgba(217,105,79,.5)'];
+const off=document.createElement('canvas');off.width=480;off.height=270;const o=off.getContext('2d',{willReadFrequently:true});
+const R=Array.from({length:N},()=>Math.random());
+const FORMES=S.map((_,i)=>{o.clearRect(0,0,480,270);o.save();o.scale(.25,.25);o.translate(POS[i][0],POS[i][1]);o.scale(POS[i][2],POS[i][2]);o.fillStyle=o.strokeStyle='#000';SH[i](o);o.restore();
+ const d=o.getImageData(0,0,480,270).data,p=[];for(let k=3;k<d.length;k+=4)if(d[k]>110){const q=(k-3)/4;p.push([(q%480)*4,(q/480|0)*4])}
+ const t=new Float32Array(N*2);for(let n=0;n<N;n++){const dust=R[n]<.06||!p.length,v=dust?[Math.random()*1920,Math.random()*1080]:p[Math.random()*p.length|0];t[n*2]=v[0]+(Math.random()-.5)*4;t[n*2+1]=v[1]+(Math.random()-.5)*4}return t});
+const X=new Float32Array(N),Y=new Float32Array(N),VX=new Float32Array(N),VY=new Float32Array(N);
+for(let i=0;i<N;i++){X[i]=Math.random()*1920;Y[i]=Math.random()*1080}
+let ech=1,W=0,H=0,cur=-1,etape=0,cible=0,tS=0,alpha=.8,anims=[],fini,dern=0;
+function elan(type,sens){const [cx0,cy0]=POS[cible];for(let i=0;i<N;i++){const dx=X[i]-cx0,dy=Y[i]-cy0,d=Math.hypot(dx,dy)+60,g=.4+R[i]*1.3,k=700*g;
+ if(type=='explose'){VX[i]+=dx/d*k*1.3;VY[i]+=dy/d*k*1.3}else if(type=='implose'){VX[i]-=dx/d*k;VY[i]-=dy/d*k}
+ else if(type=='vortex'){VX[i]+=-dy/d*k*1.2;VY[i]+=dx/d*k*1.2}else if(type=='souffle'){VX[i]+=sens*k*1.4;VY[i]+=Math.sin(dx*.01+R[i]*6)*k*.4}else{VY[i]+=(R[i]<.5?-1:1)*k;VX[i]-=dx/d*k*.4}}}
+function frame(ms){const t=ms/1000,dt=Math.min(.033,Math.max(.001,t-dern));dern=t;tS+=dt;const T=FORMES[cible],am=Math.exp(-4.6*dt);
+ for(let i=0;i<N;i++){const K=(6+R[i]*13)*dt,ph=R[i]*40,tx=T[i*2]+Math.sin(t*.7+ph)*3,ty=T[i*2+1]+Math.cos(t*.6+ph*1.3)*3;
+  VX[i]=(VX[i]+(tx-X[i])*K)*am;VY[i]=(VY[i]+(ty-Y[i])*K)*am;X[i]+=VX[i]*dt;Y[i]+=VY[i]*dt}
+ cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);cx.setTransform(ech,0,0,ech,(W-1920*ech)/2,(H-1080*ech)/2);
+ for(let c=0;c<4;c++){cx.fillStyle=PAL[c];for(let i=c;i<N;i+=4){const s=2+R[i]*3;cx.fillRect(X[i],Y[i],s,s)}}
+ requestAnimationFrame(frame)}
+function taille(){W=cv.width=innerWidth;H=cv.height=innerHeight;ech=Math.min(W/1920,H/1080);sc.style.transform=`scale(${ech}) translate(-50%,-50%)`}
+addEventListener('resize',taille);taille();
+/* ---- navigation, étapes et transitions ---- */
+const etapes=i=>Math.max(0,...[...S[i].querySelectorAll('.f')].map(e=>+e.dataset.f));
+const montrer=()=>{S[cur].querySelectorAll('.f').forEach(e=>e.classList.toggle('vu',+e.dataset.f<=etape));S[cur].dataset.e=etape};
+const an=(e,k,o)=>{const a=e.animate(k,{fill:'both',...o});anims.push(a);return a};
+const R2=e=>{const r=e.getBoundingClientRect(),q=sc.getBoundingClientRect();return{x:(r.left-q.left)/ech+r.width/ech/2,y:(r.top-q.top)/ech+r.height/ech/2}};
+const items=s=>[...s.querySelectorAll(':scope>*:not(.row):not(.g2):not(.g3),:scope>.row>*,:scope>.g2>*,:scope>.g3>*')];
+function aller(i,fin){if(i<0||i>=S.length||i===cur)return;clearTimeout(fini);
+ const vieux=cur<0?null:S[cur],neuf=S[i],sens=i>cur?1:-1;
+ anims.forEach(a=>a.cancel());anims=[];S.forEach(s=>{if(s!==vieux)s.classList.remove('on')});
+ cur=i;etape=fin?etapes(i):0;neuf.classList.add('on');montrer();cible=i;tS=0;
+ if(vieux){elan(ELAN[i],sens);ring.animate([{transform:'scale(0)',opacity:.9},{transform:'scale(1)',opacity:0}],{duration:1100,easing:'ease-out'})}
+ document.querySelector('#fil i').style.transform=`scaleX(${i/(S.length-1)})`;
+ document.querySelector('#fil b').style.left=`calc(${i/(S.length-1)*100}% - 17px)`;
+ location.replace('#'+(i+1));
+ let n=0;items(neuf).forEach(e=>{if(e.classList.contains('f'))return;
+  an(e,[{opacity:0,filter:'blur(18px)',transform:`translate(0,${30*sens}px) scale(.94)`},{opacity:1,filter:'blur(0)',transform:'none'}],{duration:900,delay:(vieux?420:200)+Math.min(n++,12)*70,easing:'cubic-bezier(.2,.75,.2,1)'})});
+ if(vieux){items(vieux).forEach(e=>{if(e.classList.contains('f')&&!e.classList.contains('vu'))return;
+  const r=R2(e),dx=r.x-960,dy=r.y-540;
+  an(e,[{opacity:1,filter:'blur(0)',transform:'none'},{opacity:0,filter:'blur(22px)',transform:`translate(${dx*.4*sens}px,${dy*.4*sens}px) scale(${sens>0?1.35:.75})`}],{duration:640,easing:'cubic-bezier(.55,0,.9,.5)'})});
+  fini=setTimeout(()=>vieux.classList.remove('on'),660)}}
+function suite(){if(etape<etapes(cur)){etape++;montrer()}else aller(cur+1)}
+function retour(){if(etape>0){etape--;montrer()}else aller(cur-1,true)}
+addEventListener('keydown',e=>{const k=e.key;
+ if(['ArrowRight','ArrowDown','PageDown',' ','Enter'].includes(k)){e.preventDefault();suite()}
+ else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();retour()}
+ else if(k==='Home')aller(0);else if(k==='End')aller(S.length-1);
+ else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+addEventListener('click',suite);
+let ts;addEventListener('mousemove',()=>{document.body.classList.add('mv');clearTimeout(ts);ts=setTimeout(()=>document.body.classList.remove('mv'),1500)});
+aller(Math.max(0,Math.min(S.length-1,(+location.hash.slice(1)||1)-1)));
+requestAnimationFrame(frame);
+</script></body></html>
